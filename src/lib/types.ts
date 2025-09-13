@@ -1,6 +1,6 @@
 export type ResourceCategory = "Stress" | "Anxiety" | "Sleep" | "General";
 export type ResourceType = "Text" | "Video" | "Audio";
-export type ResourceLanguage = "English" | "Hindi";
+export type ResourceLanguage = "English" | "Hindi" | "Bengali";
 
 export interface Resource {
   id: string;

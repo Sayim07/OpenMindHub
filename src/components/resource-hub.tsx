@@ -8,7 +8,7 @@ import ResourceCard from './resource-card';
 import { Search, BrainCircuit, ShieldAlert, BedDouble, Globe } from 'lucide-react';
 
 const categories: ResourceCategory[] = ['General', 'Stress', 'Anxiety', 'Sleep'];
-const languages: ResourceLanguage[] = ['English', 'Hindi'];
+const languages: ResourceLanguage[] = ['English', 'Hindi', 'Bengali'];
 
 const categoryIcons: Record<ResourceCategory, React.ReactNode> = {
   General: <Globe className="w-4 h-4 mr-2" />,
@@ -17,7 +17,7 @@ const categoryIcons: Record<ResourceCategory, React.ReactNode> = {
   Sleep: <BedDouble className="w-4 h-4 mr-2" />,
 };
 
-export default function ResourceHub({ resources }: { resources: En1richedResource[] }) {
+export default function ResourceHub({ resources }: { resources: EnrichedResource[] }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<ResourceCategory | 'All'>('All');
