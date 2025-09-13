@@ -31,7 +31,7 @@ export default function Chatbot() {
   useEffect(() => {
     // Auto-scroll to the bottom
     if (scrollAreaRef.current) {
-      const viewport = scrollAreaRef.current.querySelector('div');
+      const viewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
       if (viewport) {
         viewport.scrollTop = viewport.scrollHeight;
       }
@@ -71,7 +71,7 @@ export default function Chatbot() {
                 CampusWell Assistant
               </CardTitle>
             </CardHeader>
-            <CardContent className="flex-1 flex flex-col p-0">
+            <CardContent className="flex-1 flex flex-col p-0 overflow-hidden">
               <ScrollArea className="flex-1" ref={scrollAreaRef}>
                 <div className="space-y-4 p-4">
                   {messages.map((message, index) => (
@@ -81,7 +81,7 @@ export default function Chatbot() {
                     >
                       {message.role === 'bot' && <AvatarIcon><Bot className="h-6 w-6" /></AvatarIcon>}
                       <div
-                        className={`max-w-[80%] rounded-lg px-3 py-2 text-sm break-words ${
+                        className={`max-w-[80%] rounded-lg px-3 py-2 text-sm break-word ${
                           message.role === 'user'
                             ? 'bg-primary text-primary-foreground rounded-br-none'
                             : 'bg-muted rounded-bl-none'
