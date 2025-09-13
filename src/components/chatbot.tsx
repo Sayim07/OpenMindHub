@@ -31,9 +31,12 @@ export default function Chatbot() {
   useEffect(() => {
     // Auto-scroll to the bottom
     if (scrollAreaRef.current) {
-      scrollAreaRef.current.scrollTop = scrollAreaRef.current.scrollHeight;
+      const viewport = scrollAreaRef.current.querySelector('div');
+      if (viewport) {
+        viewport.scrollTop = viewport.scrollHeight;
+      }
     }
-  }, [messages]);
+  }, [messages, isLoading]);
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,56 +57,56 @@ export default function Chatbot() {
   return (
     <>
       <div className="fixed bottom-6 right-6 z-50">
-        <Button onClick={() => setIsOpen(!isOpen)} size="icon" className="rounded-full h-16 w-16 shadow-lg">
+        <Button onClick={() => setIsOpen(!isOpen)} size="icon" className="rounded-full h-16 w-16 shadow-lg bg-accent text-accent-foreground hover:bg-accent/90">
           {isOpen ? <X className="h-8 w-8" /> : <MessageCircle className="h-8 w-8" />}
           <span className="sr-only">Toggle Chat</span>
         </Button>
       </div>
       {isOpen && (
         <div className="fixed bottom-24 right-6 z-50">
-          <Card className="w-80 sm:w-96 h-[60vh] flex flex-col shadow-2xl">
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="flex items-center gap-2">
+          <Card className="w-80 sm:w-96 h-[70vh] flex flex-col shadow-2xl rounded-xl">
+            <CardHeader className="flex flex-row items-center justify-between bg-primary text-primary-foreground rounded-t-xl">
+              <CardTitle className="flex items-center gap-2 text-lg">
                 <Bot />
                 CampusWell Assistant
               </CardTitle>
             </CardHeader>
             <CardContent className="flex-1 flex flex-col p-0">
-              <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
-                <div className="space-y-4">
+              <ScrollArea className="flex-1" ref={scrollAreaRef}>
+                <div className="space-y-4 p-4">
                   {messages.map((message, index) => (
                     <div
                       key={index}
-                      className={`flex gap-3 ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                      className={`flex items-end gap-3 ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
                     >
-                      {message.role === 'bot' && <Bot className="flex-shrink-0" />}
+                      {message.role === 'bot' && <AvatarIcon><Bot className="h-6 w-6" /></AvatarIcon>}
                       <div
-                        className={`max-w-[80%] rounded-lg px-4 py-2 text-sm break-words ${
+                        className={`max-w-[80%] rounded-lg px-3 py-2 text-sm break-words ${
                           message.role === 'user'
-                            ? 'bg-primary text-primary-foreground'
-                            : 'bg-muted'
+                            ? 'bg-primary text-primary-foreground rounded-br-none'
+                            : 'bg-muted rounded-bl-none'
                         }`}
                       >
                         {message.text}
                       </div>
-                       {message.role === 'user' && <User className="flex-shrink-0" />}
+                       {message.role === 'user' && <AvatarIcon><User className="h-6 w-6" /></AvatarIcon>}
                     </div>
                   ))}
                   {isLoading && (
-                     <div className="flex gap-3 justify-start">
-                        <Bot className="flex-shrink-0" />
-                        <div className="max-w-[80%] rounded-lg px-4 py-2 text-sm bg-muted">
-                           <div className="flex items-center gap-2">
-                              <span className="h-2 w-2 bg-foreground rounded-full animate-bounce [animation-delay:-0.3s]"></span>
-                              <span className="h-2 w-2 bg-foreground rounded-full animate-bounce [animation-delay:-0.15s]"></span>
-                              <span className="h-2 w-2 bg-foreground rounded-full animate-bounce"></span>
+                     <div className="flex items-end gap-3 justify-start">
+                        <AvatarIcon><Bot className="h-6 w-6" /></AvatarIcon>
+                        <div className="max-w-[80%] rounded-lg px-3 py-2 text-sm bg-muted rounded-bl-none">
+                           <div className="flex items-center justify-center gap-1 h-5">
+                              <span className="h-2 w-2 bg-foreground/50 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+                              <span className="h-2 w-2 bg-foreground/50 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+                              <span className="h-2 w-2 bg-foreground/50 rounded-full animate-bounce"></span>
                            </div>
                         </div>
                      </div>
                   )}
                 </div>
               </ScrollArea>
-              <div className="p-4 border-t">
+              <div className="p-4 border-t bg-background/50 rounded-b-xl">
                 <form onSubmit={handleSendMessage} className="flex gap-2">
                   <Input
                     value={inputValue}
@@ -111,10 +114,10 @@ export default function Chatbot() {
                     placeholder="Type a message..."
                     autoComplete="off"
                     disabled={isLoading}
+                    className="flex-1"
                   />
-                  <Button type="submit" size="icon" disabled={isLoading || !inputValue.trim()}>
+                  <Button type="submit" size="icon" disabled={isLoading || !inputValue.trim()} aria-label="Send message">
                     <Send className="h-4 w-4" />
-                    <span className="sr-only">Send</span>
                   </Button>
                 </form>
               </div>
@@ -124,4 +127,13 @@ export default function Chatbot() {
       )}
     </>
   );
+}
+
+
+function AvatarIcon({ children }: { children: React.ReactNode }) {
+    return (
+        <div className="flex-shrink-0 h-10 w-10 rounded-full bg-secondary text-secondary-foreground flex items-center justify-center">
+            {children}
+        </div>
+    )
 }
