@@ -161,6 +161,7 @@ export default function Gad7Test() {
         <CardContent className="pt-0">
           <p className="font-semibold text-lg mb-6">{questions[currentQuestion].question}</p>
           <RadioGroup
+            key={currentQuestion}
             value={answers[currentQuestion]?.toString()}
             onValueChange={(value) => handleAnswer(parseInt(value))}
             className="space-y-4"

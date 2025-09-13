@@ -169,6 +169,7 @@ export default function Phq9Test() {
           <>
             <p className="font-semibold text-lg mb-6">{questions[currentQuestion].question}</p>
             <RadioGroup
+              key={currentQuestion}
               value={answers[currentQuestion]?.toString()}
               onValueChange={(value) => handleAnswer(parseInt(value))}
               className="space-y-4"
@@ -187,6 +188,7 @@ export default function Phq9Test() {
           <>
              <p className="font-semibold text-lg mb-6">{difficultyQuestion.question}</p>
              <RadioGroup
+              key="difficulty"
               value={difficultyAnswer?.toString()}
               onValueChange={(value) => setDifficultyAnswer(parseInt(value))}
               className="space-y-4"
