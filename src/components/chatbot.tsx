@@ -78,7 +78,7 @@ export default function Chatbot() {
                     >
                       {message.role === 'bot' && <Bot className="flex-shrink-0" />}
                       <div
-                        className={`max-w-[80%] rounded-lg px-4 py-2 text-sm ${
+                        className={`max-w-[80%] rounded-lg px-4 py-2 text-sm break-words ${
                           message.role === 'user'
                             ? 'bg-primary text-primary-foreground'
                             : 'bg-muted'
