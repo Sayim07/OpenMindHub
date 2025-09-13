@@ -37,7 +37,6 @@ export default function Loading() {
             </div>
 
             <aside className="lg:col-span-1 space-y-8">
-              <Skeleton className="aspect-video w-full rounded-lg" />
               <div className="space-y-4">
                 <Skeleton className="h-8 w-1/2" />
                 <div className="space-y-4">

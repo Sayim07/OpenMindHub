@@ -109,15 +109,6 @@ export default function ResourcePage({ params }: { params: { id: string } }) {
             </div>
 
             <aside className="lg:col-span-1 space-y-8">
-              <div className="relative aspect-video w-full overflow-hidden rounded-lg">
-                <Image
-                  src={enrichedResource.thumbnailUrl}
-                  alt={enrichedResource.title}
-                  fill
-                  className="object-cover"
-                  data-ai-hint={enrichedResource.thumbnailAiHint}
-                />
-              </div>
               <Recommendations resource={enrichedResource} />
             </aside>
           </div>

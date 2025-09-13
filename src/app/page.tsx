@@ -35,14 +35,8 @@ export default function Home() {
                   <Link href="/screening-test">Start Screening Test</Link>
                 </Button>
               </div>
-              <div className="relative h-64 w-full hidden md:block">
-                  <Image
-                    src="https://picsum.photos/seed/wellness-check/600/400"
-                    alt="Wellness Check"
-                    fill
-                    className="object-cover rounded-lg"
-                    data-ai-hint="brain health"
-                  />
+              <div className="hidden md:block h-64 rounded-lg bg-muted">
+                  {/* Image removed for a more abstract feel */}
               </div>
             </div>
           </div>
