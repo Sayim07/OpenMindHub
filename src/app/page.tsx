@@ -35,8 +35,15 @@ export default function Home() {
                   <Link href="/screening-test">Start Screening Test</Link>
                 </Button>
               </div>
-              <div className="hidden md:block h-64 rounded-lg bg-muted">
-                  {/* Image removed for a more abstract feel */}
+              <div className="hidden md:block relative h-64 rounded-lg overflow-hidden bg-muted">
+                <Image
+                  src="https://picsum.photos/seed/hero/800/400"
+                  alt="Mental wellness abstract image"
+                  fill
+                  style={{ objectFit: 'cover' }}
+                  data-ai-hint="wellness abstract"
+                  className="opacity-80"
+                />
               </div>
             </div>
           </div>

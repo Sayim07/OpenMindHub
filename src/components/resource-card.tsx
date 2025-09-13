@@ -10,14 +10,26 @@ export default function ResourceCard({ resource }: { resource: EnrichedResource 
   return (
     <Link href={`/resources/${resource.id}`} className="group block">
       <Card className="h-full flex flex-col transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 overflow-hidden">
-        <CardHeader className="flex-row items-center justify-between">
+        <div className="relative w-full h-40">
+          <Image
+            src={resource.thumbnailUrl}
+            alt={resource.title}
+            fill
+            style={{ objectFit: 'cover' }}
+            data-ai-hint={resource.thumbnailAiHint}
+            className="transition-transform duration-300 group-hover:scale-105"
+          />
+           <div className="absolute top-2 right-2">
+             <ResourceIcon type={resource.type} isCardIcon={true} />
+           </div>
+        </div>
+        <CardHeader>
           <CardTitle className="font-headline text-xl leading-snug tracking-tight">
             {resource.title}
           </CardTitle>
-          <ResourceIcon type={resource.type} isCardIcon={true} />
         </CardHeader>
         <CardContent className="flex-grow">
-          <p className="text-muted-foreground text-sm line-clamp-3">
+          <p className="text-muted-foreground text-sm line-clamp-2">
             {resource.description}
           </p>
         </CardContent>

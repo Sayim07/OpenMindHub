@@ -103,6 +103,17 @@ export default function ResourcePage({ params }: { params: { id: string } }) {
                 <p className="text-xl text-muted-foreground">{enrichedResource.description}</p>
               </div>
 
+               <div className="relative w-full aspect-video rounded-lg overflow-hidden shadow-lg">
+                <Image
+                    src={enrichedResource.thumbnailUrl}
+                    alt={enrichedResource.title}
+                    fill
+                    style={{ objectFit: 'cover' }}
+                    data-ai-hint={enrichedResource.thumbnailAiHint}
+                    priority
+                  />
+              </div>
+
               <div className="bg-card p-6 rounded-lg shadow-sm">
                 {renderContent()}
               </div>
