@@ -37,11 +37,11 @@ export default function Home() {
               </div>
               <div className="hidden md:block relative h-64 rounded-lg overflow-hidden bg-muted">
                 <Image
-                  src="https://picsum.photos/seed/hero/800/400"
-                  alt="Mental wellness abstract image"
+                  src="https://plus.unsplash.com/premium_photo-1687202582054-0ccda0dabe16?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8d29tYW4lMjBwZWFjZXxlbnwwfHwwfHx8MA=="
+                  alt="Woman in a peaceful state"
                   fill
                   style={{ objectFit: 'cover' }}
-                  data-ai-hint="wellness abstract"
+                  data-ai-hint="woman peace"
                   className="opacity-80"
                 />
               </div>
