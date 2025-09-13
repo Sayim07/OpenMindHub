@@ -22,7 +22,7 @@ export default function Chatbot() {
 
   useEffect(() => {
     if (isOpen) {
-      setMessages([{ role: 'bot', text: "Hello! I'm the MindSceen assistant. How can I help you today?" }]);
+      setMessages([{ role: 'bot', text: "Hello! I'm the MindScreen assistant. How can I help you today?" }]);
     } else {
       setMessages([]);
     }
@@ -68,7 +68,7 @@ export default function Chatbot() {
             <CardHeader className="flex flex-row items-center justify-between bg-primary text-primary-foreground rounded-t-xl">
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Bot />
-                MindSceen Assistant
+                MindScreen Assistant
               </CardTitle>
             </CardHeader>
             <CardContent className="flex-1 flex flex-col p-0 overflow-hidden">

@@ -14,7 +14,7 @@ export default function NotFound() {
           Sorry, we couldn't find the resource you were looking for. It might have been moved or deleted.
         </p>
         <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-          <Link href="/">Return to MindSceen Resource Hub</Link>
+          <Link href="/">Return to MindScreen Resource Hub</Link>
         </Button>
       </div>
     </>
