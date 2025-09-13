@@ -37,11 +37,11 @@ export default function Home() {
               </div>
               <div className="hidden md:block relative h-64 rounded-lg overflow-hidden bg-muted">
                 <Image
-                  src="https://images.unsplash.com/photo-1596823993233-903b8d1a1b1d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGZlYXRoZXIlMjBoYW5kfGVufDB8fDB8fHww"
-                  alt="A feather floating above an open hand"
+                  src="https://storage.googleapis.com/stella-images/peace-and-love.jpg"
+                  alt="Peace symbols including a peace sign, a hand making a peace sign, and a dove, drawn in white on a dark, textured background."
                   fill
                   style={{ objectFit: 'cover' }}
-                  data-ai-hint="feather hand"
+                  data-ai-hint="peace symbols"
                   className="opacity-80"
                 />
               </div>
