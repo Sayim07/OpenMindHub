@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'CampusWell Resource Hub',
+  title: 'MindSceen Resource Hub',
   description: 'A hub for mental wellness resources for students.',
 };
 

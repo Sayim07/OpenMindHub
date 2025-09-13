@@ -8,7 +8,7 @@ export default function Header() {
         <div className="flex h-16 items-center">
           <Link href="/" className="flex items-center gap-2 text-xl font-bold text-primary-foreground hover:opacity-90 transition-opacity">
             <Leaf className="h-6 w-6 text-primary" />
-            <span className="font-headline">CampusWell</span>
+            <span className="font-headline">MindSceen</span>
           </Link>
         </div>
       </div>
