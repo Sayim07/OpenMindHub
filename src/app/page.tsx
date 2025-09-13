@@ -2,6 +2,9 @@ import Header from '@/components/layout/header';
 import ResourceHub from '@/components/resource-hub';
 import { resources } from '@/lib/resources';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import Image from 'next/image';
 
 export default function Home() {
   const allResources = resources.map(resource => {
@@ -17,6 +20,32 @@ export default function Home() {
     <>
       <Header />
       <main className="flex-1">
+        <div className="container mx-auto py-8 px-4">
+          <div className="mb-12 bg-card p-8 rounded-lg shadow-lg">
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <h2 className="text-3xl font-bold font-headline text-primary-foreground mb-4">
+                  Check Your Mental Wellness
+                </h2>
+                <p className="text-muted-foreground mb-6">
+                  Take a quick, confidential screening test to better understand your emotional well-being. This is not a diagnosis, but a tool to help you reflect on your mental health.
+                </p>
+                <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                  <Link href="/screening-test">Start Screening Test</Link>
+                </Button>
+              </div>
+              <div className="relative h-64 w-full hidden md:block">
+                  <Image
+                    src="https://picsum.photos/seed/wellness-check/600/400"
+                    alt="Wellness Check"
+                    fill
+                    className="object-cover rounded-lg"
+                    data-ai-hint="brain health"
+                  />
+              </div>
+            </div>
+          </div>
+        </div>
         <ResourceHub resources={allResources} />
       </main>
     </>
