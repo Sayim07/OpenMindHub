@@ -5,6 +5,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import Chatbot from '@/components/chatbot';
 
 export default function Home() {
   const allResources = resources.map(resource => {
@@ -48,6 +49,7 @@ export default function Home() {
         </div>
         <ResourceHub resources={allResources} />
       </main>
+      <Chatbot />
     </>
   );
 }

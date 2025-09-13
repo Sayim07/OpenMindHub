@@ -1,6 +1,7 @@
 'use server';
 
 import { recommendSimilarResources, type RecommendSimilarResourcesInput, type RecommendSimilarResourcesOutput } from '@/ai/flows/recommend-similar-resources';
+import { chatWithAssistant, type ChatWithAssistantInput, type ChatWithAssistantOutput } from '@/ai/flows/chat-with-assistant';
 import { resources } from '@/lib/resources';
 
 export async function getRecommendations(input: RecommendSimilarResourcesInput): Promise<RecommendSimilarResourcesOutput> {
@@ -40,5 +41,15 @@ export async function getRecommendations(input: RecommendSimilarResourcesInput):
     console.error('Error fetching AI recommendations:', error);
     // Return an empty array on failure
     return [];
+  }
+}
+
+export async function getChatbotResponse(input: ChatWithAssistantInput): Promise<ChatWithAssistantOutput> {
+  try {
+    const response = await chatWithAssistant(input);
+    return response;
+  } catch (error) {
+    console.error('Error getting chatbot response:', error);
+    return { reply: "I'm sorry, I encountered an error. Please try again later." };
   }
 }
