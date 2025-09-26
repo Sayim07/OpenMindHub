@@ -24,7 +24,7 @@ export default function AdminLayout({
             <SidebarContent className="p-2">
             <SidebarMenu>
                 <SidebarMenuItem>
-                  <Link href="/admin" passHref legacyBehavior>
+                  <Link href="/admin">
                     <SidebarMenuButton tooltip="Dashboard">
                         <Home />
                         <span>Dashboard</span>
@@ -32,7 +32,7 @@ export default function AdminLayout({
                   </Link>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                  <Link href="/admin/resources" passHref legacyBehavior>
+                  <Link href="/admin/resources">
                     <SidebarMenuButton tooltip="Resources">
                         <Book />
                         <span>Resources</span>
@@ -40,7 +40,7 @@ export default function AdminLayout({
                   </Link>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <Link href="/admin/counselors" passHref legacyBehavior>
+                  <Link href="/admin/counselors">
                     <SidebarMenuButton tooltip="Counselors">
                         <Users />
                         <span>Counselors</span>
@@ -48,7 +48,7 @@ export default function AdminLayout({
                   </Link>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                  <Link href="/admin/peers" passHref legacyBehavior>
+                  <Link href="/admin/peers">
                     <SidebarMenuButton tooltip="Peer Support">
                         <Users />
                         <span>Peer Support</span>
@@ -56,7 +56,7 @@ export default function AdminLayout({
                   </Link>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                   <Link href="/admin/forum" passHref legacyBehavior>
+                   <Link href="/admin/forum">
                     <SidebarMenuButton tooltip="Forum">
                         <MessageSquare />
                         <span>Forum</span>
@@ -64,7 +64,7 @@ export default function AdminLayout({
                    </Link>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                   <Link href="/admin/analytics" passHref legacyBehavior>
+                   <Link href="/admin/analytics">
                     <SidebarMenuButton tooltip="Analytics">
                         <BarChart2 />
                         <span>Analytics</span>
