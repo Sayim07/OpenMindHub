@@ -1,3 +1,5 @@
+'use client';
+
 import Header from '@/components/layout/header';
 import {
   Sidebar,
@@ -11,7 +13,7 @@ import {
 import { Home, Book, Users, MessageSquare, BarChart2 } from 'lucide-react';
 import Link from 'next/link';
 
-export default async function AdminLayout({
+export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
