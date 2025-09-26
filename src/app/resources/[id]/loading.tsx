@@ -12,7 +12,7 @@ export default function Loading() {
         <div className="container mx-auto py-8 px-4">
           <div className="mb-8">
              <Button variant="ghost" asChild>
-              <Link href="/" className="flex items-center text-primary">
+              <Link href="/student" className="flex items-center text-primary">
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Back to All Resources
               </Link>

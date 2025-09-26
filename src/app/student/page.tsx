@@ -5,8 +5,6 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Chatbot from '@/components/chatbot';
 import InteractiveHero from '@/components/interactive-hero';
 import FeaturesSection from '@/components/features-section';
-import { cookies } from 'next/headers';
-import type { User } from 'firebase/auth';
 
 export default function StudentPage() {
   const allResources = resources.map(resource => {
@@ -18,13 +16,9 @@ export default function StudentPage() {
     };
   });
   
-  const cookieStore = cookies();
-  const userCookie = cookieStore.get('user');
-  const user = userCookie ? JSON.parse(userCookie.value) as User & { role?: string } : null;
-
   return (
     <>
-      <Header user={user} />
+      <Header />
       <main className="flex-1">
         <InteractiveHero />
 

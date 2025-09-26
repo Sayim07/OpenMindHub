@@ -1,54 +1,20 @@
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
 import Header from '@/components/layout/header';
 import {
   Sidebar,
   SidebarProvider,
   SidebarInset,
-  SidebarRail,
   SidebarContent,
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
-import { Home, Book, Users, MessageSquare, BarChart2, Settings } from 'lucide-react';
-import type { User } from 'firebase/auth';
-import firebaseAdmin from '@/lib/firebaseAdmin';
-
-async function getAdminUser() {
-  // If firebaseAdmin is not configured, we cannot verify the user server-side.
-  // This is a failsafe to prevent access when the backend is not ready.
-  if (!firebaseAdmin) {
-    return null;
-  }
-    
-  const cookieStore = cookies();
-  const userCookie = cookieStore.get('user');
-  if (!userCookie) return null;
-
-  try {
-    const user = JSON.parse(userCookie.value) as User & { role?: string };
-    if (user.role === 'admin') {
-      return user;
-    }
-    return null;
-  } catch (error) {
-    return null;
-  }
-}
-
+import { Home, Book, Users, MessageSquare, BarChart2 } from 'lucide-react';
 
 export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const user = await getAdminUser();
-
-  if (!user) {
-    redirect('/auth/login');
-  }
-
   return (
     <SidebarProvider>
         <Sidebar>
@@ -95,7 +61,7 @@ export default async function AdminLayout({
         </Sidebar>
 
         <SidebarInset>
-            <Header user={user} />
+            <Header />
             <main className="flex-1">
                 {children}
             </main>
