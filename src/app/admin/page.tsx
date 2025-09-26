@@ -15,38 +15,33 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <DashboardCard
           title="Manage Resources"
-          description="Add, edit, or delete articles, videos, and audio resources."
+          description="Add, edit, or delete articles, videos, and audio resources for the resource hub."
           icon={<Book />}
           href="/admin/resources"
-          comingSoon
         />
         <DashboardCard
           title="Manage Counselors"
-          description="Update contact information for professional counselors."
+          description="Add and update contact information for professional counselors."
           icon={<Users />}
           href="/admin/counselors"
-          comingSoon
         />
         <DashboardCard
           title="Manage Peer Support"
           description="Approve and manage peer support member accounts."
           icon={<Users />}
           href="/admin/peers"
-          comingSoon
         />
         <DashboardCard
           title="Moderate Forum"
           description="Review and moderate posts in the peer support forum."
           icon={<MessageSquare />}
           href="/admin/forum"
-          comingSoon
         />
          <DashboardCard
           title="View Analytics"
           description="See anonymous usage trends and platform statistics."
           icon={<BarChart2 />}
           href="/admin/analytics"
-          comingSoon
         />
       </div>
     </div>
