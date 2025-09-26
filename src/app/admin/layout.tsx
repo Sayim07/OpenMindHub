@@ -4,7 +4,6 @@ import Header from '@/components/layout/header';
 import {
   Sidebar,
   SidebarProvider,
-  SidebarTrigger,
   SidebarInset,
   SidebarRail,
   SidebarContent,
@@ -14,8 +13,15 @@ import {
 } from '@/components/ui/sidebar';
 import { Home, Book, Users, MessageSquare, BarChart2, Settings } from 'lucide-react';
 import type { User } from 'firebase/auth';
+import firebaseAdmin from '@/lib/firebaseAdmin';
 
 async function getAdminUser() {
+  // If firebaseAdmin is not configured, we cannot verify the user server-side.
+  // This is a failsafe to prevent access when the backend is not ready.
+  if (!firebaseAdmin) {
+    return null;
+  }
+    
   const cookieStore = cookies();
   const userCookie = cookieStore.get('user');
   if (!userCookie) return null;

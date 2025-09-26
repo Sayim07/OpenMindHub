@@ -17,6 +17,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { signIn } from '@/app/auth/actions';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -25,6 +26,7 @@ const formSchema = z.object({
 
 export default function LoginForm() {
   const { toast } = useToast();
+  const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -36,12 +38,16 @@ export default function LoginForm() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     const result = await signIn(values);
-    if (result.error) {
+    if (result?.error) {
       toast({
         title: 'Login Failed',
         description: result.error,
         variant: 'destructive',
       });
+    } else {
+      // successful redirect is handled by server action
+      // we can refresh to reflect login state if needed, though redirect is better
+      router.refresh();
     }
   }
 

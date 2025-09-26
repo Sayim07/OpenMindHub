@@ -18,6 +18,10 @@ const signInSchema = z.object({
 });
 
 export async function signUp(values: z.infer<typeof signUpSchema>) {
+  if (!firebaseAdmin) {
+    return { error: 'The server is not configured for Firebase Admin. Cannot create an admin account.' };
+  }
+
   try {
     const validatedData = signUpSchema.parse(values);
     const { email, password } = validatedData;
@@ -58,6 +62,10 @@ export async function signIn(values: z.infer<typeof signInSchema>) {
     const idToken = await user.getIdToken(true);
     const idTokenResult = await user.getIdTokenResult();
     const userRole = idTokenResult.claims.role;
+
+    if (userRole !== 'admin') {
+      return { error: 'You do not have administrative privileges.' };
+    }
 
     const userWithRole = {
         ...JSON.parse(JSON.stringify(user)),
