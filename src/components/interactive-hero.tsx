@@ -6,9 +6,13 @@ import { Button } from './ui/button';
 import { ArrowRight } from 'lucide-react';
 
 export default function InteractiveHero() {
+  const [isClient, setIsClient] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
+    // This ensures the component is mounted on the client before doing any client-side-only work
+    setIsClient(true);
+
     const handleMouseMove = (event: MouseEvent) => {
       setMousePosition({ x: event.clientX, y: event.clientY });
     };
@@ -21,7 +25,7 @@ export default function InteractiveHero() {
   }, []);
 
   const parallax = (factor: number) => {
-    if (typeof window === 'undefined') return {};
+    if (!isClient) return {}; // Don't calculate transform on the server or before hydration
     const x = (mousePosition.x - window.innerWidth / 2) * factor;
     const y = (mousePosition.y - window.innerHeight / 2) * factor;
     return {
