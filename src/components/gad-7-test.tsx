@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import { ArrowLeft, RotateCw } from 'lucide-react';
 import Link from 'next/link';
+import CounselorConnect from './counselor-connect';
 
 const questions = [
   {
@@ -140,6 +141,7 @@ export default function Gad7Test() {
             </div>
           </CardContent>
         </Card>
+        <CounselorConnect />
       </div>
     );
   }
