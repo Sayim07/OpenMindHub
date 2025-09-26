@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { signIn } from '@/app/auth/actions';
+import { signIn } from '@/app/auth/signin/actions';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
