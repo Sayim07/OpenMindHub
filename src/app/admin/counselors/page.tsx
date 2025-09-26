@@ -16,7 +16,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { PlusCircle, MoreHorizontal } from 'lucide-react';
+import { PlusCircle, MoreHorizontal, Phone } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -65,7 +65,12 @@ export default function CounselorsPage() {
                   <TableCell>
                     {counselor.specialization}
                   </TableCell>
-                  <TableCell>{counselor.phone}</TableCell>
+                  <TableCell>
+                    <a href={`tel:${counselor.phone}`} className="flex items-center gap-2 hover:text-primary hover:underline">
+                      <Phone className="h-4 w-4" />
+                      {counselor.phone}
+                    </a>
+                  </TableCell>
                   <TableCell>{counselor.email}</TableCell>
                   <TableCell>
                     <DropdownMenu>
