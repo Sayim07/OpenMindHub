@@ -2,35 +2,9 @@ import Header from '@/components/layout/header';
 import ResourceHub from '@/components/resource-hub';
 import { resources } from '@/lib/resources';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import Image from 'next/image';
 import Chatbot from '@/components/chatbot';
-import { ArrowRight, Smile, Voicemail, Ear, Users } from 'lucide-react';
 import InteractiveHero from '@/components/interactive-hero';
-
-const features = [
-  {
-    icon: <Smile className="h-10 w-10 text-primary" />,
-    title: 'Face Expression Detection',
-    description: 'Identifies student emotions (happy, sad, stressed) using computer vision.',
-  },
-  {
-    icon: <Voicemail className="h-10 w-10 text-primary" />,
-    title: 'Audio Emotion Analysis',
-    description: 'Detects stress or anxiety from voice tone during interactions.',
-  },
-  {
-    icon: <Ear className="h-10 w-10 text-primary" />,
-    title: 'Audio Chat Support',
-    description: 'Enables natural, voice-based conversations for better accessibility and comfort.',
-  },
-  {
-    icon: <Users className="h-10 w-10 text-primary" />,
-    title: 'Human Experience',
-    description: 'Students can register to become peer supporters and provide a listening ear to fellow students.',
-  },
-];
+import FeaturesSection from '@/components/features-section';
 
 export default function Home() {
   const allResources = resources.map(resource => {
@@ -48,27 +22,7 @@ export default function Home() {
       <main className="flex-1">
         <InteractiveHero />
 
-        <section className="bg-background py-16 sm:py-24">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold font-headline tracking-tight">An Empathetic, AI-Powered Companion</h2>
-              <p className="mt-2 text-lg text-muted-foreground max-w-3xl mx-auto">
-                Our innovative features are designed to provide a supportive and understanding experience.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {features.map((feature, index) => (
-                <div key={index} className="text-center p-6 bg-card rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
-                  <div className="flex justify-center mb-4">
-                    {feature.icon}
-                  </div>
-                  <h3 className="text-xl font-bold font-headline mb-2">{feature.title}</h3>
-                  <p className="text-muted-foreground">{feature.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <FeaturesSection />
         
         <ResourceHub resources={allResources} />
       </main>
