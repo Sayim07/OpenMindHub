@@ -4,9 +4,8 @@ import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } f
 import { z } from 'zod';
 import { app } from '@/lib/firebase'; // We need to initialize the app
 
-// Not a real server implementation of auth
-const getAuthClient = () => getAuth(app);
-
+// Initialize auth client once
+const auth = getAuth(app);
 
 const signUpSchema = z.object({
   email: z.string().email(),
@@ -21,7 +20,6 @@ const signInSchema = z.object({
 
 export async function signUp(values: z.infer<typeof signUpSchema>) {
   try {
-    const auth = getAuthClient();
     const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
     // In a real app, you'd set a custom claim for the role here using a backend function.
     // For this prototype, we'll just log it.
@@ -34,7 +32,6 @@ export async function signUp(values: z.infer<typeof signUpSchema>) {
 
 export async function signIn(values: z.infer<typeof signInSchema>) {
   try {
-    const auth = getAuthClient();
     const userCredential = await signInWithEmailAndPassword(auth, values.email, values.password);
     return { success: true, userId: userCredential.user.uid };
   } catch (error: any) {
