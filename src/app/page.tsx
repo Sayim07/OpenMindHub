@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import Chatbot from '@/components/chatbot';
-import { ArrowRight, Smile, Voicemail, Ear, HeartHandshake } from 'lucide-react';
+import { ArrowRight, Smile, Voicemail, Ear, Users } from 'lucide-react';
 import InteractiveHero from '@/components/interactive-hero';
 
 const features = [
@@ -26,9 +26,9 @@ const features = [
     description: 'Enables natural, voice-based conversations for better accessibility and comfort.',
   },
   {
-    icon: <HeartHandshake className="h-10 w-10 text-primary" />,
-    title: 'Human-like Experience',
-    description: 'Combines visual, vocal, and conversational AI to provide empathetic mental health support.',
+    icon: <Users className="h-10 w-10 text-primary" />,
+    title: 'Human Experience',
+    description: 'Students can register to become peer supporters and provide a listening ear to fellow students.',
   },
 ];
 
