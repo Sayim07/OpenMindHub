@@ -1,32 +1,52 @@
-import Header from '@/components/layout/header';
-import ResourceHub from '@/components/resource-hub';
-import { resources } from '@/lib/resources';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import Chatbot from '@/components/chatbot';
-import InteractiveHero from '@/components/interactive-hero';
-import FeaturesSection from '@/components/features-section';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { User, Shield } from 'lucide-react';
 
-export default function Home() {
-  const allResources = resources.map(resource => {
-    const thumbnail = PlaceHolderImages.find(img => img.id === resource.thumbnailId);
-    return {
-      ...resource,
-      thumbnailUrl: thumbnail?.imageUrl || 'https://picsum.photos/seed/placeholder/600/400',
-      thumbnailAiHint: thumbnail?.imageHint || 'abstract',
-    };
-  });
-
+export default function RoleSelectionPage() {
   return (
-    <>
-      <Header />
-      <main className="flex-1">
-        <InteractiveHero />
+    <div className="relative min-h-screen flex flex-col items-center justify-center bg-background p-4 overflow-hidden">
+        <div className="absolute inset-0 -z-10 h-full w-full bg-background">
+          <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]"></div>
+        </div>
+      <div className="text-center mb-12 z-10">
+        <h1 className="text-4xl md:text-5xl font-bold font-headline mb-3 bg-gradient-to-br from-primary to-accent-foreground/80 bg-clip-text text-transparent drop-shadow-sm">
+          Welcome to MindScreen
+        </h1>
+        <p className="text-lg text-muted-foreground">Please select your role to continue.</p>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl z-10">
+        <RoleCard
+          role="Student"
+          description="Access wellness resources, take screening tests, and connect with our supportive community."
+          href="/student"
+          icon={<User className="h-12 w-12 text-primary" />}
+        />
+        <RoleCard
+          role="Admin"
+          description="Manage resources, view analytics, and oversee the platform's content and users."
+          href="/admin"
+          icon={<Shield className="h-12 w-12 text-primary" />}
+        />
+      </div>
+    </div>
+  );
+}
 
-        <FeaturesSection />
-        
-        <ResourceHub resources={allResources} />
-      </main>
-      <Chatbot />
-    </>
+function RoleCard({ role, description, href, icon }: { role: string; description: string; href: string; icon: React.ReactNode }) {
+  return (
+    <Link href={href} className="group block">
+      <div className="h-full bg-card p-8 rounded-lg border text-center shadow-sm transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-2 hover:border-primary/50">
+        <div className="flex justify-center mb-4">
+          {icon}
+        </div>
+        <h2 className="text-2xl font-bold font-headline mb-2 text-card-foreground">{`Start as ${role}`}</h2>
+        <p className="text-muted-foreground mb-6">
+          {description}
+        </p>
+        <Button size="lg" className="w-full">
+          Continue as {role}
+        </Button>
+      </div>
+    </Link>
   );
 }
