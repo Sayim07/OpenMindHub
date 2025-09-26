@@ -18,3 +18,11 @@ export interface EnrichedResource extends Resource {
   thumbnailUrl: string;
   thumbnailAiHint: string;
 }
+
+export type Counselor = {
+  id: string;
+  name: string;
+  phone: string;
+  specialization: string;
+  email: string;
+};
