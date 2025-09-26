@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -11,7 +10,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import { Button } from "@/components/ui/button"
 import { Smile, Voicemail, Ear, Users } from 'lucide-react';
 
 
@@ -22,27 +20,43 @@ const features = [
     title: 'Face Expression Detection',
     description: 'Identifies student emotions (happy, sad, stressed) using computer vision.',
     isInteractive: true,
+    dialog: {
+        title: "Feature Not Ready",
+        description: "Currently not ready we are working on it, sorry!",
+    }
   },
   {
     id: 'audio-analysis',
     icon: <Voicemail className="h-10 w-10 text-primary" />,
     title: 'Audio Emotion Analysis',
     description: 'Detects stress or anxiety from voice tone during interactions.',
-    isInteractive: false,
+    isInteractive: true,
+    dialog: {
+        title: "Feature Not Ready",
+        description: "Currently not ready we are working on it, sorry!",
+    }
   },
   {
     id: 'audio-chat',
     icon: <Ear className="h-10 w-10 text-primary" />,
     title: 'Audio Chat Support',
     description: 'Enables natural, voice-based conversations for better accessibility and comfort.',
-    isInteractive: false,
+    isInteractive: true,
+    dialog: {
+        title: "Feature Not Ready",
+        description: "Currently not ready we are working on it, sorry!",
+    }
   },
   {
     id: 'human-experience',
     icon: <Users className="h-10 w-10 text-primary" />,
     title: 'Human Experience',
     description: 'Students can register to become peer supporters and provide a listening ear to fellow students.',
-    isInteractive: false,
+    isInteractive: true,
+    dialog: {
+        title: "No Peers Available",
+        description: "currently no peer",
+    }
   },
 ];
 
@@ -74,9 +88,9 @@ export default function FeaturesSection() {
                             </AlertDialogTrigger>
                             <AlertDialogContent>
                                 <AlertDialogHeader>
-                                <AlertDialogTitle>Feature Not Ready</AlertDialogTitle>
+                                <AlertDialogTitle>{feature.dialog.title}</AlertDialogTitle>
                                 <AlertDialogDescription>
-                                    Currently not ready we are working on it, sorry!
+                                    {feature.dialog.description}
                                 </AlertDialogDescription>
                                 </AlertDialogHeader>
                                 <AlertDialogFooter>
