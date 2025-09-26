@@ -45,15 +45,18 @@ export default function Home() {
     <>
       <Header />
       <main className="flex-1">
-        <section className="relative w-full py-20 md:py-32 flex items-center justify-center text-center text-white bg-gradient-to-br from-primary/80 to-primary">
-            <div className="relative z-20 container mx-auto px-4">
-                <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-primary-foreground drop-shadow-md">
+        <section className="relative w-full py-24 md:py-32 flex items-center justify-center text-center overflow-hidden">
+            <div className="absolute inset-0 -z-10 h-full w-full bg-background">
+                <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]"></div>
+            </div>
+            <div className="container mx-auto px-4">
+                <h1 className="text-4xl md:text-6xl font-bold font-headline mb-4 bg-gradient-to-br from-primary to-accent-foreground/80 bg-clip-text text-transparent drop-shadow-sm">
                     Check Your Mental Wellness
                 </h1>
-                <p className="text-lg md:text-xl text-primary-foreground/90 max-w-3xl mx-auto mb-8 drop-shadow-sm">
+                <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
                   Take a quick, confidential screening test to better understand your emotional well-being. This is not a diagnosis, but a tool to help you reflect on your mental health.
                 </p>
-                <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 transform hover:scale-105 transition-transform">
+                <Button asChild size="lg" className="transform hover:scale-105 transition-transform">
                   <Link href="/screening-test">
                     Start Screening Test
                     <ArrowRight className="ml-2 h-5 w-5" />
