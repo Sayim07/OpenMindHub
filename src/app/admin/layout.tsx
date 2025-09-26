@@ -9,6 +9,7 @@ import {
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
 import { Home, Book, Users, MessageSquare, BarChart2 } from 'lucide-react';
+import Link from 'next/link';
 
 export default async function AdminLayout({
   children,
@@ -21,40 +22,52 @@ export default async function AdminLayout({
             <SidebarContent className="p-2">
             <SidebarMenu>
                 <SidebarMenuItem>
-                    <SidebarMenuButton href="/admin" tooltip="Dashboard">
+                  <Link href="/admin" legacyBehavior passHref>
+                    <SidebarMenuButton tooltip="Dashboard">
                         <Home />
                         <span>Dashboard</span>
                     </SidebarMenuButton>
+                  </Link>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                    <SidebarMenuButton href="/admin/resources" tooltip="Resources">
+                  <Link href="/admin/resources" legacyBehavior passHref>
+                    <SidebarMenuButton tooltip="Resources">
                         <Book />
                         <span>Resources</span>
                     </SidebarMenuButton>
+                  </Link>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                    <SidebarMenuButton href="/admin/counselors" tooltip="Counselors">
+                  <Link href="/admin/counselors" legacyBehavior passHref>
+                    <SidebarMenuButton tooltip="Counselors">
                         <Users />
                         <span>Counselors</span>
                     </SidebarMenuButton>
+                  </Link>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                    <SidebarMenuButton href="/admin/peers" tooltip="Peer Support">
+                  <Link href="/admin/peers" legacyBehavior passHref>
+                    <SidebarMenuButton tooltip="Peer Support">
                         <Users />
                         <span>Peer Support</span>
                     </SidebarMenuButton>
+                  </Link>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                    <SidebarMenuButton href="/admin/forum" tooltip="Forum">
+                   <Link href="/admin/forum" legacyBehavior passHref>
+                    <SidebarMenuButton tooltip="Forum">
                         <MessageSquare />
                         <span>Forum</span>
                     </SidebarMenuButton>
+                   </Link>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                    <SidebarMenuButton href="/admin/analytics" tooltip="Analytics">
+                   <Link href="/admin/analytics" legacyBehavior passHref>
+                    <SidebarMenuButton tooltip="Analytics">
                         <BarChart2 />
                         <span>Analytics</span>
                     </SidebarMenuButton>
+                   </Link>
                 </SidebarMenuItem>
             </SidebarMenu>
             </SidebarContent>
