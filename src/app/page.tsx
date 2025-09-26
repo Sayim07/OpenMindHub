@@ -6,7 +6,30 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import Chatbot from '@/components/chatbot';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Smile, Voicemail, Ear, HeartHandshake } from 'lucide-react';
+
+const features = [
+  {
+    icon: <Smile className="h-10 w-10 text-primary" />,
+    title: 'Face Expression Detection',
+    description: 'Identifies student emotions (happy, sad, stressed) using computer vision.',
+  },
+  {
+    icon: <Voicemail className="h-10 w-10 text-primary" />,
+    title: 'Audio Emotion Analysis',
+    description: 'Detects stress or anxiety from voice tone during interactions.',
+  },
+  {
+    icon: <Ear className="h-10 w-10 text-primary" />,
+    title: 'Audio Chat Support',
+    description: 'Enables natural, voice-based conversations for better accessibility and comfort.',
+  },
+  {
+    icon: <HeartHandshake className="h-10 w-10 text-primary" />,
+    title: 'Human-like Experience',
+    description: 'Combines visual, vocal, and conversational AI to provide empathetic mental health support.',
+  },
+];
 
 export default function Home() {
   const allResources = resources.map(resource => {
@@ -48,6 +71,29 @@ export default function Home() {
                 </Button>
             </div>
         </section>
+
+        <section className="bg-background py-16 sm:py-24">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold font-headline tracking-tight">An Empathetic, AI-Powered Companion</h2>
+              <p className="mt-2 text-lg text-muted-foreground max-w-3xl mx-auto">
+                Our innovative features are designed to provide a supportive and understanding experience.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {features.map((feature, index) => (
+                <div key={index} className="text-center p-6 bg-card rounded-lg shadow-sm hover:shadow-lg transition-shadow">
+                  <div className="flex justify-center mb-4">
+                    {feature.icon}
+                  </div>
+                  <h3 className="text-lg font-bold font-headline mb-2">{feature.title}</h3>
+                  <p className="text-muted-foreground text-sm">{feature.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        
         <ResourceHub resources={allResources} />
       </main>
       <Chatbot />
