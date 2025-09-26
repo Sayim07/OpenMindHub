@@ -10,6 +10,12 @@ const signUpSchema = z.object({
 });
 
 export async function signUp(values: z.infer<typeof signUpSchema>) {
+  // Guard clause to ensure admin is initialized
+  if (!firebaseAdmin.apps.length) {
+    console.error("Firebase Admin SDK is not initialized. Sign-up cannot proceed.");
+    return { error: "Server configuration error. Please contact support." };
+  }
+
   try {
     const userRecord = await firebaseAdmin.auth().createUser({
       email: values.email,
