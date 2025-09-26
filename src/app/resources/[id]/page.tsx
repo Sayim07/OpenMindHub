@@ -1,3 +1,4 @@
+
 import { resources } from '@/lib/resources';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { notFound } from 'next/navigation';
@@ -10,6 +11,30 @@ import ResourceIcon from '@/components/resource-icon';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 import type { EnrichedResource } from '@/lib/types';
+import type { Metadata, ResolvingMetadata } from 'next';
+
+type Props = {
+  params: { id: string };
+};
+
+export async function generateMetadata(
+  { params }: Props,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const id = params.id;
+  const resource = resources.find((r) => r.id === id);
+
+  if (!resource) {
+    return {
+      title: 'Resource Not Found',
+    };
+  }
+
+  return {
+    title: `${resource.title} | MindScreen`,
+    description: resource.description,
+  };
+}
 
 export function generateStaticParams() {
   return resources.map((resource) => ({
