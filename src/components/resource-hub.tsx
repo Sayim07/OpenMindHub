@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 
 const categories: ResourceCategory[] = ['General', 'Stress', 'Anxiety', 'Sleep'];
-const languages: ResourceLanguage[] = ['English', 'Hindi', 'Bengali'];
+const languages: ResourceLanguage[] = ['English', 'Hindi', 'Bengali', 'Kashmiri'];
 
 const categoryIcons: Record<ResourceCategory, React.ReactNode> = {
   General: <Globe className="w-4 h-4 mr-2" />,

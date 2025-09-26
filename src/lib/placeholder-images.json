@@ -3,56 +3,62 @@
     {
       "id": "resource-1",
       "description": "Abstract calming waves",
-      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1568571022375-ad4f3ef34972?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYWxtJTIwd2F2ZXN8ZW58MHx8fHwxNzU4ODY2NjAzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "calm waves"
     },
     {
       "id": "resource-2",
       "description": "Person meditating at sunrise",
-      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1615260478820-ddc3a5051ff2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtZWRpdGF0aW9uJTIwc3VucmlzZXxlbnwwfHx8fDE3NTg4OTIyNTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "meditation sunrise"
     },
     {
       "id": "resource-3",
       "description": "Lush green forest path",
-      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1507139722691-cc2c94e3a2b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmb3Jlc3QlMjBwYXRofGVufDB8fHx8MTc1ODg5MzkyNXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "forest path"
     },
     {
       "id": "resource-4",
       "description": "Cozy bedroom at night",
-      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1724582586413-6b69e1c94a17?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb3p5JTIwYmVkcm9vbXxlbnwwfHx8fDE3NTg4MzQ5ODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "cozy bedroom"
     },
     {
       "id": "resource-5",
       "description": "Person listening to music with headphones",
-      "imageUrl": "https://picsum.photos/seed/105/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1747494750675-d1aecb8672b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtdXNpYyUyMGhlYWRwaG9uZXN8ZW58MHx8fHwxNzU4ODA0MjYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "music headphones"
     },
     {
       "id": "resource-6",
       "description": "Open book in a library",
-      "imageUrl": "https://picsum.photos/seed/106/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1529589941132-43606325dfb4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxvcGVuJTIwYm9va3xlbnwwfHx8fDE3NTg4MTM1NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "open book"
     },
     {
       "id": "resource-7",
       "description": "A person writing in a journal",
-      "imageUrl": "https://picsum.photos/seed/107/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1726377240070-19b747fc9f19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8am91cm5hbCUyMHdyaXRpbmd8ZW58MHx8fHwxNzU4ODQwMDI2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "journal writing"
     },
     {
       "id": "resource-8",
       "description": "Soothing cup of herbal tea",
-      "imageUrl": "https://picsum.photos/seed/108/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1514733670139-4d87a1941d55?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoZXJiYWwlMjB0ZWF8ZW58MHx8fHwxNzU4ODk1MDYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "herbal tea"
     },
     {
       "id": "resource-9",
       "description": "Person doing yoga",
-      "imageUrl": "https://picsum.photos/seed/109/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1593164842249-d74fc06dae05?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx5b2dhJTIwcG9zZXxlbnwwfHx8fDE3NTg5MDE5MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "yoga pose"
+    },
+    {
+      "id": "resource-10",
+      "description": "Kashmiri valley landscape",
+      "imageUrl": "https://images.unsplash.com/photo-1672215251935-0edbeec181ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxrYXNobWlyJTIwdmFsbGV5fGVufDB8fHx8MTc1ODkwMzM1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kashmir valley"
     }
   ]
 }
