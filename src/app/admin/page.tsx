@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { LayoutDashboard, Book, Users, MessageSquare, BarChart2 } from 'lucide-react';
+import Link from 'next/link';
 
 export default function AdminDashboardPage() {
   return (
@@ -17,30 +18,35 @@ export default function AdminDashboardPage() {
           description="Add, edit, or delete articles, videos, and audio resources."
           icon={<Book />}
           href="/admin/resources"
+          comingSoon
         />
         <DashboardCard
           title="Manage Counselors"
           description="Update contact information for professional counselors."
           icon={<Users />}
           href="/admin/counselors"
+          comingSoon
         />
         <DashboardCard
           title="Manage Peer Support"
           description="Approve and manage peer support member accounts."
           icon={<Users />}
           href="/admin/peers"
+          comingSoon
         />
         <DashboardCard
           title="Moderate Forum"
           description="Review and moderate posts in the peer support forum."
           icon={<MessageSquare />}
           href="/admin/forum"
+          comingSoon
         />
          <DashboardCard
           title="View Analytics"
           description="See anonymous usage trends and platform statistics."
           icon={<BarChart2 />}
           href="/admin/analytics"
+          comingSoon
         />
       </div>
     </div>
@@ -48,19 +54,23 @@ export default function AdminDashboardPage() {
 }
 
 
-function DashboardCard({ title, description, icon, href }: { title: string; description: string; icon: React.ReactNode; href: string; }) {
+function DashboardCard({ title, description, icon, href, comingSoon = false }: { title: string; description: string; icon: React.ReactNode; href: string; comingSoon?: boolean }) {
   return (
-    <div className="bg-card p-6 rounded-lg border shadow-sm">
+    <div className="bg-card p-6 rounded-lg border shadow-sm flex flex-col">
       <div className="flex items-center gap-4 mb-4">
         <div className="bg-primary/10 text-primary p-3 rounded-full">
           {icon}
         </div>
         <h2 className="text-xl font-bold font-headline">{title}</h2>
       </div>
-      <p className="text-muted-foreground mb-6">
+      <p className="text-muted-foreground mb-6 flex-grow">
         {description}
       </p>
-      <Button variant="outline" className="w-full" disabled>Coming Soon</Button>
+      <Button asChild variant={comingSoon ? 'outline' : 'default'} disabled={comingSoon}>
+        <Link href={href}>
+            {comingSoon ? 'Coming Soon' : 'Manage'}
+        </Link>
+      </Button>
     </div>
   );
 }
