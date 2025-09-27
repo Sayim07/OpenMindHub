@@ -45,9 +45,10 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function ResourcePage({ params }: { params: { id: string, locale: string } }) {
-  const t = await getTranslations({locale: params.locale, namespace: 'ResourcePage'});
-  const resource = resources.find((r) => r.id === params.id);
+export default async function ResourcePage({ params }: Props) {
+  const { id, locale } = params;
+  const t = await getTranslations({locale, namespace: 'ResourcePage'});
+  const resource = resources.find((r) => r.id === id);
 
   if (!resource) {
     notFound();
