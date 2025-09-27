@@ -55,12 +55,12 @@ export default function InteractiveHero() {
         ></div>
         
         {/* Leaf effects */}
-        <Leaf className="absolute top-[5%] left-[20%] h-8 w-8 text-primary/70 transition-transform duration-500 ease-out" style={parallax(0.05)} />
-        <Leaf className="absolute top-[15%] right-[10%] h-12 w-12 text-accent/50 transition-transform duration-500 ease-out" style={parallax(-0.04)} />
-        <Leaf className="absolute bottom-[10%] left-[5%] h-6 w-6 text-primary/60 transition-transform duration-500 ease-out" style={parallax(0.06)} />
-        <Leaf className="absolute bottom-[20%] right-[30%] h-10 w-10 text-accent/40 transition-transform duration-500 ease-out" style={parallax(-0.02)} />
-        <Leaf className="absolute top-[50%] left-[40%] h-7 w-7 text-primary/50 transition-transform duration-500 ease-out" style={parallax(0.03)} />
-        <Leaf className="absolute top-[60%] right-[50%] h-9 w-9 text-accent/60 transition-transform duration-500 ease-out" style={parallax(-0.05)} />
+        <Leaf className="absolute top-[5%] left-[20%] h-8 w-8 text-accent-foreground/70 transition-transform duration-500 ease-out" style={parallax(0.05)} />
+        <Leaf className="absolute top-[15%] right-[10%] h-12 w-12 text-accent-foreground/50 transition-transform duration-500 ease-out" style={parallax(-0.04)} />
+        <Leaf className="absolute bottom-[10%] left-[5%] h-6 w-6 text-accent-foreground/60 transition-transform duration-500 ease-out" style={parallax(0.06)} />
+        <Leaf className="absolute bottom-[20%] right-[30%] h-10 w-10 text-accent-foreground/40 transition-transform duration-500 ease-out" style={parallax(-0.02)} />
+        <Leaf className="absolute top-[50%] left-[40%] h-7 w-7 text-accent-foreground/50 transition-transform duration-500 ease-out" style={parallax(0.03)} />
+        <Leaf className="absolute top-[60%] right-[50%] h-9 w-9 text-accent-foreground/60 transition-transform duration-500 ease-out" style={parallax(-0.05)} />
 
       </div>
       <div className="absolute inset-0 -z-10 h-full w-full bg-background">
