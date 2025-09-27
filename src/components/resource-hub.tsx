@@ -9,11 +9,8 @@ import ResourceCard from './resource-card';
 import { Search, BrainCircuit, ShieldAlert, BedDouble, Globe } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
-const categoriesRaw = ['General', 'Stress', 'Anxiety', 'Sleep'];
-
 export default function ResourceHub({ resources }: { resources: EnrichedResource[] }) {
   const t = useTranslations('ResourceHub');
-  const locale = useLocale();
 
   const categories = useMemo(() => ([
     { key: 'All', label: t('categories.All'), icon: <Globe className="w-4 h-4 mr-2" /> },
@@ -37,24 +34,24 @@ export default function ResourceHub({ resources }: { resources: EnrichedResource
     };
   }, [searchTerm]);
 
-  // This maps the translated category label back to the original English key for filtering
-  const categoryLabelToKey = useMemo(() => 
-    Object.fromEntries(categories.map(c => [c.label, c.key]))
-  , [categories]);
+  const selectedCategoryLabel = useMemo(() => {
+    const category = categories.find(c => c.key === selectedCategory);
+    return category ? category.label : t('categories.All');
+  }, [selectedCategory, categories, t]);
 
   const filteredResources = useMemo(() => {
     return resources.filter(resource => {
-      const originalCategoryKey = categoryLabelToKey[resource.category];
-      
-      const matchesLanguage = resource.language.toLowerCase() === locale;
-      const matchesCategory = selectedCategory === 'All' || originalCategoryKey === selectedCategory;
+      // The resources passed in already have translated categories.
+      // We also need to filter by the selected language.
+      const matchesLanguage = true; // Language is pre-filtered in the page component now.
+      const matchesCategory = selectedCategory === 'All' || resource.category === selectedCategoryLabel;
       const matchesSearch = debouncedSearchTerm.trim() === '' ||
         resource.title.toLowerCase().includes(debouncedSearchTerm.toLowerCase()) ||
         resource.description.toLowerCase().includes(debouncedSearchTerm.toLowerCase());
       
       return matchesLanguage && matchesCategory && matchesSearch;
     });
-  }, [resources, debouncedSearchTerm, selectedCategory, locale, categoryLabelToKey]);
+  }, [resources, debouncedSearchTerm, selectedCategory, selectedCategoryLabel]);
 
 
   return (

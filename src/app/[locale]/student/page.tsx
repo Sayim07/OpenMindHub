@@ -20,16 +20,18 @@ export default async function StudentPage({params: {locale}}: {params: {locale: 
     'Sleep': t('categories.Sleep'),
   };
 
-  const allResources: EnrichedResource[] = resources.map(resource => {
-    const thumbnail = PlaceHolderImages.find(img => img.id === resource.thumbnailId);
-    return {
-      ...resource,
-      // The resource title, desc, content are already in their own language
-      // But the category needs to be translated for the UI
-      category: translatedCategories[resource.category as keyof typeof translatedCategories] || resource.category,
-      thumbnailUrl: thumbnail?.imageUrl || 'https://picsum.photos/seed/placeholder/600/400',
-      thumbnailAiHint: thumbnail?.imageHint || 'abstract',
-    };
+  const allResources: EnrichedResource[] = resources
+    .filter(resource => resource.language.toLowerCase() === locale)
+    .map(resource => {
+      const thumbnail = PlaceHolderImages.find(img => img.id === resource.thumbnailId);
+      return {
+        ...resource,
+        // The resource title, desc, content are already in their own language
+        // But the category needs to be translated for the UI
+        category: translatedCategories[resource.category as keyof typeof translatedCategories] || resource.category,
+        thumbnailUrl: thumbnail?.imageUrl || 'https://picsum.photos/seed/placeholder/600/400',
+        thumbnailAiHint: thumbnail?.imageHint || 'abstract',
+      };
   });
   
   return (
