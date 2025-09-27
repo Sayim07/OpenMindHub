@@ -10,7 +10,7 @@ import {
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
 import { Home, Book, Users, MessageSquare, BarChart2 } from 'lucide-react';
-import Link from 'next/link';
+import {Link} from '@/navigation';
 import {useTranslations} from 'next-intl';
 
 export default function AdminLayout({
