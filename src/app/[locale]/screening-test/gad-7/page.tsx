@@ -1,9 +1,12 @@
+
+'use client';
+
 import Header from '@/components/layout/header';
 import Gad7Test from '@/components/gad-7-test';
-import {getTranslations} from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 
-export default async function Gad7TestPage({params: {locale}}: {params: {locale: string}}) {
-  const t = await getTranslations({locale, namespace: 'Gad7Test'});
+export default function Gad7TestPage() {
+  const t = useTranslations('Gad7Test');
   
   const questions = [
     { question: t('q1') },

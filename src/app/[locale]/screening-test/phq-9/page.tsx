@@ -1,10 +1,13 @@
+
+'use client';
+
 import Header from '@/components/layout/header';
 import Phq9Test from '@/components/phq-9-test';
-import {getTranslations} from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 
 
-export default async function Phq9TestPage({params: {locale}}: {params: {locale: string}}) {
-  const t = await getTranslations({locale, namespace: 'Phq9Test'});
+export default function Phq9TestPage() {
+  const t = useTranslations('Phq9Test');
 
   const questions = [
     { question: t('q1') },
