@@ -1,7 +1,7 @@
 
 import { Button } from '@/components/ui/button';
 import { LayoutDashboard, Book, Users, MessageSquare, BarChart2 } from 'lucide-react';
-import Link from 'next/link';
+import {Link} from '@/navigation';
 import {useTranslations} from 'next-intl';
 
 export default function AdminDashboardPage() {
@@ -56,7 +56,7 @@ export default function AdminDashboardPage() {
 function DashboardCard({ title, description, icon, href, comingSoon = false }: { title: string; description: string; icon: React.ReactNode; href: string; comingSoon?: boolean }) {
   const t = useTranslations('AdminDashboardPage');
   return (
-    <div className="bg-card p-6 rounded-lg border shadow-sm flex flex-col">
+    <div className="bg-card p-6 rounded-lg border shadow-sm flex flex-col transition-shadow hover:shadow-lg">
       <div className="flex items-center gap-4 mb-4">
         <div className="bg-primary/10 text-primary p-3 rounded-full">
           {icon}
