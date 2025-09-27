@@ -1,4 +1,6 @@
 
+'use client';
+
 import {Link} from '@/navigation';
 import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';

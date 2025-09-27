@@ -1,3 +1,6 @@
+
+'use client';
+
 import { counselors } from '@/lib/counselors';
 import { Button } from '@/components/ui/button';
 import {
