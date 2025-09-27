@@ -25,7 +25,7 @@ export default function InteractiveHero() {
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
     };
-  }, []);
+  }, []); // Empty dependency array fixes the infinite loop
 
   const parallax = (factor: number) => {
     if (!isClient) return {}; // Don't calculate transform on the server or before hydration
