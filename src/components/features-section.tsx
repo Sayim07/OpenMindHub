@@ -81,7 +81,7 @@ export default function FeaturesSection() {
                     return (
                         <AlertDialog key={feature.id}>
                             <AlertDialogTrigger asChild>
-                                <div className="text-center p-6 bg-card rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer">
+                                <div className="text-center p-6 bg-card rounded-lg border border-transparent shadow-md hover:shadow-xl hover:border-primary/30 hover:-translate-y-1 transition-all duration-300 cursor-pointer">
                                 <div className="flex justify-center mb-4">
                                     {feature.icon}
                                 </div>
