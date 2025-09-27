@@ -2,7 +2,8 @@
 'use client';
 
 import { Leaf } from 'lucide-react';
-import Link from 'next/link';
+import {Link} from '@/navigation';
+import LanguageSwitcher from '@/components/language-switcher';
 
 export default function Header() {
   return (
@@ -13,6 +14,7 @@ export default function Header() {
             <Leaf className="h-6 w-6 text-primary" />
             <span className="font-headline">MindScreen</span>
           </Link>
+          <LanguageSwitcher />
         </div>
       </div>
     </header>

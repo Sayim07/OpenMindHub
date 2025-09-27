@@ -8,8 +8,10 @@ import SimilarResourceCard from './similar-resource-card';
 import { Skeleton } from './ui/skeleton';
 import { AlertCircle, Zap } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { useTranslations } from 'next-intl';
 
 export default function Recommendations({ resource }: { resource: Resource }) {
+  const t = useTranslations('Recommendations');
   const [recommendations, setRecommendations] = useState<RecommendSimilarResourcesOutput | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -25,20 +27,20 @@ export default function Recommendations({ resource }: { resource: Resource }) {
         });
         setRecommendations(result);
       } catch (e) {
-        setError("Could not fetch AI recommendations at this time.");
+        setError(t('error'));
         console.error(e);
       } finally {
         setLoading(false);
       }
     }
     fetchRecommendations();
-  }, [resource.id, resource.content]);
+  }, [resource.id, resource.content, t]);
 
   return (
     <div className="space-y-4">
       <h2 className="text-2xl font-bold font-headline tracking-tight text-primary-foreground flex items-center gap-2">
         <Zap className="text-primary h-6 w-6" />
-        You might also like...
+        {t('title')}
       </h2>
       
       {loading && (
@@ -52,7 +54,7 @@ export default function Recommendations({ resource }: { resource: Resource }) {
       {error && (
          <Alert variant="destructive">
            <AlertCircle className="h-4 w-4" />
-           <AlertTitle>Error</AlertTitle>
+           <AlertTitle>{t('errorTitle')}</AlertTitle>
            <AlertDescription>
              {error}
            </AlertDescription>
@@ -67,7 +69,7 @@ export default function Recommendations({ resource }: { resource: Resource }) {
             ))}
           </div>
         ) : (
-          <p className="text-muted-foreground text-sm">No similar resources found.</p>
+          <p className="text-muted-foreground text-sm">{t('noneFound')}</p>
         )
       )}
     </div>

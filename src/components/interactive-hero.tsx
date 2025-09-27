@@ -2,11 +2,13 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import {Link} from '@/navigation';
 import { Button } from './ui/button';
 import { ArrowRight, Leaf } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 export default function InteractiveHero() {
+  const t = useTranslations('InteractiveHero');
   const [isClient, setIsClient] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
@@ -55,12 +57,12 @@ export default function InteractiveHero() {
         ></div>
         
         {/* Leaf effects */}
-        <Leaf className="absolute top-[5%] left-[20%] h-8 w-8 text-accent-foreground/70 transition-transform duration-500 ease-out" style={parallax(0.05)} />
-        <Leaf className="absolute top-[15%] right-[10%] h-12 w-12 text-accent-foreground/50 transition-transform duration-500 ease-out" style={parallax(-0.04)} />
-        <Leaf className="absolute bottom-[10%] left-[5%] h-6 w-6 text-accent-foreground/60 transition-transform duration-500 ease-out" style={parallax(0.06)} />
-        <Leaf className="absolute bottom-[20%] right-[30%] h-10 w-10 text-accent-foreground/40 transition-transform duration-500 ease-out" style={parallax(-0.02)} />
-        <Leaf className="absolute top-[50%] left-[40%] h-7 w-7 text-accent-foreground/50 transition-transform duration-500 ease-out" style={parallax(0.03)} />
-        <Leaf className="absolute top-[60%] right-[50%] h-9 w-9 text-accent-foreground/60 transition-transform duration-500 ease-out" style={parallax(-0.05)} />
+        <Leaf className="absolute top-[5%] left-[20%] h-8 w-8 text-accent-foreground transition-transform duration-500 ease-out" style={parallax(0.05)} />
+        <Leaf className="absolute top-[15%] right-[10%] h-12 w-12 text-accent-foreground transition-transform duration-500 ease-out" style={parallax(-0.04)} />
+        <Leaf className="absolute bottom-[10%] left-[5%] h-6 w-6 text-accent-foreground transition-transform duration-500 ease-out" style={parallax(0.06)} />
+        <Leaf className="absolute bottom-[20%] right-[30%] h-10 w-10 text-accent-foreground transition-transform duration-500 ease-out" style={parallax(-0.02)} />
+        <Leaf className="absolute top-[50%] left-[40%] h-7 w-7 text-accent-foreground transition-transform duration-500 ease-out" style={parallax(0.03)} />
+        <Leaf className="absolute top-[60%] right-[50%] h-9 w-9 text-accent-foreground transition-transform duration-500 ease-out" style={parallax(-0.05)} />
 
       </div>
       <div className="absolute inset-0 -z-10 h-full w-full bg-background">
@@ -69,14 +71,14 @@ export default function InteractiveHero() {
 
       <div className="container mx-auto px-4 z-10">
         <h1 className="text-4xl md:text-6xl font-bold font-headline mb-4 bg-gradient-to-br from-primary to-accent-foreground/80 bg-clip-text text-transparent drop-shadow-sm">
-          Check Your Mental Wellness
+          {t('title')}
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-          Take a quick, confidential screening test to better understand your emotional well-being. This is not a diagnosis, but a tool to help you reflect on your mental health.
+          {t('description')}
         </p>
         <Button asChild size="lg" className="transform hover:scale-105 transition-transform">
           <Link href="/screening-test">
-            Start Screening Test
+            {t('ctaButton')}
             <ArrowRight className="ml-2 h-5 w-5" />
           </Link>
         </Button>

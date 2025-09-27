@@ -1,12 +1,14 @@
-import Link from 'next/link';
+import {Link} from '@/navigation';
 import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import ResourceIcon from './resource-icon';
 import type { EnrichedResource } from '@/lib/types';
 import { ArrowRight } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 export default function ResourceCard({ resource }: { resource: EnrichedResource }) {
+  const t = useTranslations('ResourceCard');
   return (
     <Link href={`/resources/${resource.id}`} className="group block">
       <Card className="h-full flex flex-col transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-2 overflow-hidden">
@@ -37,7 +39,7 @@ export default function ResourceCard({ resource }: { resource: EnrichedResource 
         <CardFooter className="flex justify-between items-center pt-2">
           <Badge variant="secondary">{resource.category}</Badge>
           <div className="flex items-center text-sm font-semibold text-primary opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            Read More <ArrowRight className="ml-1 h-4 w-4" />
+            {t('readMore')} <ArrowRight className="ml-1 h-4 w-4" />
           </div>
         </CardFooter>
       </Card>

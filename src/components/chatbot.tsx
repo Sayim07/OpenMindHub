@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { MessageCircle, X, Send, Bot, User } from 'lucide-react';
 import { getChatbotResponse } from '@/app/actions';
+import { useTranslations } from 'next-intl';
 
 type Message = {
   role: 'user' | 'bot';
@@ -14,6 +15,7 @@ type Message = {
 };
 
 export default function Chatbot() {
+  const t = useTranslations('Chatbot');
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState('');
@@ -22,11 +24,11 @@ export default function Chatbot() {
 
   useEffect(() => {
     if (isOpen) {
-      setMessages([{ role: 'bot', text: "Hello! I'm the MindScreen assistant. How can I help you today?" }]);
+      setMessages([{ role: 'bot', text: t('greeting') }]);
     } else {
       setMessages([]);
     }
-  }, [isOpen]);
+  }, [isOpen, t]);
 
   useEffect(() => {
     // Auto-scroll to the bottom
@@ -59,7 +61,7 @@ export default function Chatbot() {
       <div className="fixed bottom-6 right-6 z-50">
         <Button onClick={() => setIsOpen(!isOpen)} size="icon" className="rounded-full h-16 w-16 shadow-lg bg-accent text-accent-foreground hover:bg-accent/90">
           {isOpen ? <X className="h-8 w-8" /> : <MessageCircle className="h-8 w-8" />}
-          <span className="sr-only">Toggle Chat</span>
+          <span className="sr-only">{t('toggleChat')}</span>
         </Button>
       </div>
       {isOpen && (
@@ -68,7 +70,7 @@ export default function Chatbot() {
             <CardHeader className="flex flex-row items-center justify-between bg-primary text-primary-foreground rounded-t-xl">
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Bot />
-                MindScreen Assistant
+                {t('assistantTitle')}
               </CardTitle>
             </CardHeader>
             <CardContent className="flex-1 flex flex-col p-0 overflow-hidden">
@@ -111,12 +113,12 @@ export default function Chatbot() {
                   <Input
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
-                    placeholder="Type a message..."
+                    placeholder={t('inputPlaceholder')}
                     autoComplete="off"
                     disabled={isLoading}
                     className="flex-1"
                   />
-                  <Button type="submit" size="icon" disabled={isLoading || !inputValue.trim()} aria-label="Send message">
+                  <Button type="submit" size="icon" disabled={isLoading || !inputValue.trim()} aria-label={t('sendAriaLabel')}>
                     <Send className="h-4 w-4" />
                   </Button>
                 </form>

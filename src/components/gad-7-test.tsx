@@ -7,48 +7,28 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import { ArrowLeft, RotateCw } from 'lucide-react';
-import Link from 'next/link';
+import {Link} from '@/navigation';
 import CounselorConnect from './counselor-connect';
+import { useTranslations } from 'next-intl';
 
-const questions = [
-  {
-    question: "Feeling nervous, anxious or on edge",
-    options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
-    score: [0, 1, 2, 3],
-  },
-  {
-    question: "Not being able to stop or control worrying",
-    options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
-    score: [0, 1, 2, 3],
-  },
-  {
-    question: "Worrying too much about different things",
-    options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
-    score: [0, 1, 2, 3],
-  },
-  {
-    question: "Trouble relaxing",
-    options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
-    score: [0, 1, 2, 3],
-  },
-  {
-    question: "Being so restless that it is hard to sit still",
-    options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
-    score: [0, 1, 2, 3],
-  },
-  {
-    question: "Becoming easily annoyed or irritable",
-    options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
-    score: [0, 1, 2, 3],
-  },
-  {
-    question: "Feeling afraid as if something awful might happen",
-    options: ["Not at all", "Several days", "More than half the days", "Nearly every day"],
-    score: [0, 1, 2, 3],
-  },
-];
+const scoreValues = [0, 1, 2, 3];
 
-export default function Gad7Test() {
+type Question = { question: string };
+type Results = {
+  minimal: { level: string; message: string; };
+  mild: { level: string; message: string; };
+  moderate: { level: string; message: string; };
+  severe: { level: string; message: string; };
+}
+
+type Gad7TestProps = {
+  questions: Question[];
+  options: string[];
+  results: Results;
+};
+
+export default function Gad7Test({ questions, options, results }: Gad7TestProps) {
+  const t = useTranslations('Gad7Test');
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [score, setScore] = useState(0);
@@ -72,8 +52,8 @@ export default function Gad7Test() {
 
   const calculateScore = () => {
     let totalScore = 0;
-    answers.forEach((answerIndex, questionIndex) => {
-      totalScore += questions[questionIndex].score[answerIndex];
+    answers.forEach((answerIndex) => {
+      totalScore += scoreValues[answerIndex];
     });
     setScore(totalScore);
   };
@@ -86,27 +66,10 @@ export default function Gad7Test() {
   };
   
   const getResult = () => {
-    if (score <= 4) {
-      return {
-        level: "Minimal Anxiety",
-        message: "Your score suggests minimal anxiety. This is just a screening tool. For a full assessment, please consult a healthcare professional.",
-      };
-    } else if (score <= 9) {
-      return {
-        level: "Mild Anxiety",
-        message: "Your score suggests mild anxiety. It may be helpful to monitor your symptoms. This is just a screening tool. For a full assessment, please consult a healthcare professional.",
-      };
-    } else if (score <= 14) {
-      return {
-          level: "Moderate Anxiety",
-          message: "Your score suggests moderate anxiety. A full assessment by a healthcare professional may be warranted.",
-      };
-    } else {
-      return {
-        level: "Severe Anxiety",
-        message: "Your score suggests severe anxiety. It is recommended that you consult a healthcare professional for a full assessment.",
-      };
-    }
+    if (score <= 4) return results.minimal;
+    if (score <= 9) return results.mild;
+    if (score <= 14) return results.moderate;
+    return results.severe;
   };
 
   const progress = (currentQuestion / questions.length) * 100;
@@ -117,8 +80,8 @@ export default function Gad7Test() {
       <div className="container mx-auto py-12 px-4 max-w-2xl">
         <Card>
           <CardHeader>
-            <CardTitle className="text-2xl font-bold font-headline">GAD-7 Screening Results</CardTitle>
-            <CardDescription>This is not a diagnosis. It is a tool to help you understand your emotional well-being.</CardDescription>
+            <CardTitle className="text-2xl font-bold font-headline">{t('resultsTitle')}</CardTitle>
+            <CardDescription>{t('resultsDescription')}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="text-center bg-muted p-6 rounded-lg">
@@ -126,16 +89,16 @@ export default function Gad7Test() {
               <p className="text-4xl font-bold my-2">{score} / {questions.length * 3}</p>
             </div>
             <p className="text-muted-foreground">{result.message}</p>
-            <p className="text-xs text-muted-foreground italic">Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.</p>
+            <p className="text-xs text-muted-foreground italic">{t('disclaimer')}</p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button onClick={restartTest} variant="outline" className="w-full">
                 <RotateCw className="mr-2" />
-                Retake Test
+                {t('retakeButton')}
               </Button>
               <Button asChild className="w-full">
-                <Link href="/">
+                <Link href="/student">
                   <ArrowLeft className="mr-2" />
-                  Back to Resources
+                  {t('backToResourcesButton')}
                 </Link>
               </Button>
             </div>
@@ -150,15 +113,15 @@ export default function Gad7Test() {
     <div className="container mx-auto py-12 px-4 max-w-2xl">
       <div className="mb-8">
         <div className="flex justify-between items-center mb-2">
-            <h2 className="text-2xl font-bold font-headline text-primary-foreground">GAD-7 Anxiety Test</h2>
-            <p className="text-sm text-muted-foreground">Question {currentQuestion + 1} of {questions.length}</p>
+            <h2 className="text-2xl font-bold font-headline text-primary-foreground">{t('testTitle')}</h2>
+            <p className="text-sm text-muted-foreground">{t('questionProgress', { current: currentQuestion + 1, total: questions.length })}</p>
         </div>
         <Progress value={progress} className="w-full" />
       </div>
 
       <Card>
         <CardHeader>
-          <CardDescription>Over the last 2 weeks, how often have you been bothered by the following problems?</CardDescription>
+          <CardDescription>{t('prompt')}</CardDescription>
         </CardHeader>
         <CardContent className="pt-0">
           <p className="font-semibold text-lg mb-6">{questions[currentQuestion].question}</p>
@@ -168,7 +131,7 @@ export default function Gad7Test() {
             onValueChange={(value) => handleAnswer(parseInt(value))}
             className="space-y-4"
           >
-            {questions[currentQuestion].options.map((option, index) => (
+            {options.map((option, index) => (
               <div key={index} className="flex items-center space-x-3 border p-4 rounded-md has-[:checked]:bg-accent has-[:checked]:border-primary">
                 <RadioGroupItem value={index.toString()} id={`q${currentQuestion}-o${index}`} />
                 <Label htmlFor={`q${currentQuestion}-o${index}`} className="text-base flex-1 cursor-pointer">
@@ -182,7 +145,7 @@ export default function Gad7Test() {
       
       <div className="mt-8 flex justify-end">
         <Button onClick={handleNext} disabled={answers[currentQuestion] === undefined}>
-          {currentQuestion < questions.length - 1 ? "Next" : "See Results"}
+          {currentQuestion < questions.length - 1 ? t('nextButton') : t('seeResultsButton')}
         </Button>
       </div>
     </div>

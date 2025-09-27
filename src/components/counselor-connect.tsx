@@ -18,15 +18,17 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { useTranslations } from 'next-intl';
 
 export default function CounselorConnect() {
+  const t = useTranslations('CounselorConnect');
   return (
     <div className="mt-12">
       <Card className="bg-card/50">
         <CardHeader>
-          <CardTitle>Connect with a Professional</CardTitle>
+          <CardTitle>{t('title')}</CardTitle>
           <CardDescription>
-            Your screening results are a starting point. Speaking with a counselor can provide clarity and support. Here are some professionals you can reach out to.
+            {t('description')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -40,21 +42,21 @@ export default function CounselorConnect() {
                 <Button asChild variant="outline" className="flex-1">
                   <a href={`tel:${counselor.phone}`}>
                     <Phone className="mr-2 h-4 w-4" />
-                    Call
+                    {t('callButton')}
                   </a>
                 </Button>
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <Button className="flex-1">
                       <CalendarPlus className="mr-2 h-4 w-4" />
-                      Book Appointment
+                      {t('bookButton')}
                     </Button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
                     <AlertDialogHeader>
-                      <AlertDialogTitle>Online Booking Coming Soon</AlertDialogTitle>
+                      <AlertDialogTitle>{t('dialogTitle')}</AlertDialogTitle>
                       <AlertDialogDescription>
-                        The ability to book appointments directly through the app is under development. For now, please call the counselor to schedule a session.
+                        {t('dialogDescription')}
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
