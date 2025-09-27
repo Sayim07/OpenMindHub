@@ -98,8 +98,5 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate'), require("daisyui")],
-  daisyui: {
-    themes: [],
-  },
+  plugins: [require('tailwindcss-animate')],
 } satisfies Config;
