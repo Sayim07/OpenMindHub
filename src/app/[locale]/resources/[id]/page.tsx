@@ -23,8 +23,8 @@ export async function generateMetadata(
   { params }: Props,
   parent: ResolvingMetadata
 ): Promise<Metadata> {
-  const t = await getTranslations({locale: params.locale, namespace: 'Metadata'});
-  const id = params.id;
+  const { id, locale } = params;
+  const t = await getTranslations({locale, namespace: 'Metadata'});
   const resource = resources.find((r) => r.id === id);
 
   if (!resource) {
