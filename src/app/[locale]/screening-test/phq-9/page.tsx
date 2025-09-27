@@ -23,7 +23,7 @@ export default function Phq9TestPage() {
 
   const difficultyQuestion = {
     question: t('difficultyQuestion'),
-    options: [t('difficultyOption1'), t_('difficultyOption2'), t('difficultyOption3'), t('difficultyOption4')],
+    options: [t('difficultyOption1'), t('difficultyOption2'), t('difficultyOption3'), t('difficultyOption4')],
   };
 
   const options = [t('option1'), t('option2'), t('option3'), t('option4')];
