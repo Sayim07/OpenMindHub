@@ -1,4 +1,6 @@
 
+'use client';
+
 import Header from '@/components/layout/header';
 import ResourceHub from '@/components/resource-hub';
 import { resources } from '@/lib/resources';
@@ -6,32 +8,31 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Chatbot from '@/components/chatbot';
 import InteractiveHero from '@/components/interactive-hero';
 import FeaturesSection from '@/components/features-section';
-import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 import type { EnrichedResource } from '@/lib/types';
+import { useMemo } from 'react';
 
 
-export default async function StudentPage({params: {locale}}: {params: {locale: string}}) {
-  const t = await getTranslations({locale, namespace: 'ResourceHub'});
+export default function StudentPage() {
+  const t = useTranslations('ResourceHub');
 
-  const translatedCategories: {[key: string]: string} = {
+  const translatedCategories: {[key: string]: string} = useMemo(() => ({
     'General': t('categories.General'),
     'Stress': t('categories.Stress'),
     'Anxiety': t('categories.Anxiety'),
     'Sleep': t('categories.Sleep'),
-  };
+  }), [t]);
 
-  const allResources: EnrichedResource[] = resources
+  const allResources: EnrichedResource[] = useMemo(() => resources
     .map(resource => {
       const thumbnail = PlaceHolderImages.find(img => img.id === resource.thumbnailId);
       return {
         ...resource,
-        // The resource title, desc, content are already in their own language
-        // But the category needs to be translated for the UI
         category: translatedCategories[resource.category as keyof typeof translatedCategories] || resource.category,
         thumbnailUrl: thumbnail?.imageUrl || 'https://picsum.photos/seed/placeholder/600/400',
         thumbnailAiHint: thumbnail?.imageHint || 'abstract',
       };
-  });
+  }), [translatedCategories]);
   
   return (
     <>
