@@ -13,9 +13,11 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Smile, Voicemail, Ear, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useOnScrollFadeIn } from '@/hooks/useOnScrollFadeIn';
 
 export default function FeaturesSection() {
     const t = useTranslations('FeaturesSection');
+    const { ref, style } = useOnScrollFadeIn();
 
     const features = [
       {
@@ -65,7 +67,7 @@ export default function FeaturesSection() {
     ];
 
     return (
-        <section className="bg-background py-16 sm:py-24">
+        <section ref={ref} style={style} className="bg-background py-16 sm:py-24">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold font-headline tracking-tight">{t('title')}</h2>

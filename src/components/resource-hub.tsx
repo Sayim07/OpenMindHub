@@ -9,9 +9,11 @@ import { Button } from '@/components/ui/button';
 import ResourceCard from './resource-card';
 import { Search, BrainCircuit, ShieldAlert, BedDouble, Globe } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useOnScrollFadeIn } from '@/hooks/useOnScrollFadeIn';
 
 export default function ResourceHub({ resources, placeholderImages }: { resources: Resource[], placeholderImages: ImagePlaceholder[] }) {
   const t = useTranslations('ResourceHub');
+  const { ref, style } = useOnScrollFadeIn();
 
   const categories = useMemo(() => ([
     { key: 'All', label: t('categories.All'), icon: <Globe className="w-4 h-4 mr-2" /> },
@@ -59,7 +61,7 @@ export default function ResourceHub({ resources, placeholderImages }: { resource
 
 
   return (
-    <div className="bg-background">
+    <div ref={ref} style={style} className="bg-background">
       <div className="container mx-auto py-12 px-4">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-bold font-headline tracking-tight">{t('title')}</h2>
