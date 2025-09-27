@@ -3,7 +3,7 @@
 
 import {Link} from '@/navigation';
 import { Button } from '@/components/ui/button';
-import { User, Shield } from 'lucide-react';
+import { User, Shield, Leaf } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 
@@ -52,6 +52,14 @@ export default function RoleSelectionPage() {
               className="absolute top-[20%] right-[30%] h-40 w-40 bg-accent/10 rounded-full filter blur-3xl transition-transform duration-500 ease-out"
               style={parallax(-0.015)}
             ></div>
+            
+            {/* Leaf effects */}
+            <Leaf className="absolute top-[5%] left-[20%] h-8 w-8 text-primary/50 transition-transform duration-500 ease-out" style={parallax(0.05)} />
+            <Leaf className="absolute top-[15%] right-[10%] h-12 w-12 text-primary/50 transition-transform duration-500 ease-out" style={parallax(-0.04)} />
+            <Leaf className="absolute bottom-[10%] left-[5%] h-6 w-6 text-primary/50 transition-transform duration-500 ease-out" style={parallax(0.06)} />
+            <Leaf className="absolute bottom-[20%] right-[30%] h-10 w-10 text-primary/50 transition-transform duration-500 ease-out" style={parallax(-0.02)} />
+            <Leaf className="absolute top-[50%] left-[40%] h-7 w-7 text-primary/50 transition-transform duration-500 ease-out" style={parallax(0.03)} />
+            <Leaf className="absolute top-[60%] right-[50%] h-9 w-9 text-primary/50 transition-transform duration-500 ease-out" style={parallax(-0.05)} />
           </div>
           <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]"></div>
         </div>
