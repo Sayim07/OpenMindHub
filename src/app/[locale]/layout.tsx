@@ -17,7 +17,7 @@ export default async function LocaleLayout({
   children: React.ReactNode;
   params: {locale: string};
 }) {
-  const messages = await getMessages();
+  const messages = await getMessages({locale});
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -27,7 +27,7 @@ export default async function LocaleLayout({
         <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <div className="min-h-screen flex flex-col bg-background/80">
             {children}
           </div>
