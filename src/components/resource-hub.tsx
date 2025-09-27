@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import ResourceCard from './resource-card';
 import { Search, BrainCircuit, ShieldAlert, BedDouble, Globe } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 export default function ResourceHub({ resources }: { resources: EnrichedResource[] }) {
   const t = useTranslations('ResourceHub');
@@ -39,19 +39,23 @@ export default function ResourceHub({ resources }: { resources: EnrichedResource
     return category ? category.label : t('categories.All');
   }, [selectedCategory, categories, t]);
 
+  const translatedResources = useMemo(() => {
+    return resources.map(resource => ({
+      ...resource,
+      category: t(`categories.${resource.category as 'General' | 'Stress' | 'Anxiety' | 'Sleep'}` as any)
+    }));
+  }, [resources, t]);
+
   const filteredResources = useMemo(() => {
-    return resources.filter(resource => {
-      // The resources passed in already have translated categories.
-      // We also need to filter by the selected language.
-      const matchesLanguage = true; // Language is pre-filtered in the page component now.
+    return translatedResources.filter(resource => {
       const matchesCategory = selectedCategory === 'All' || resource.category === selectedCategoryLabel;
       const matchesSearch = debouncedSearchTerm.trim() === '' ||
         resource.title.toLowerCase().includes(debouncedSearchTerm.toLowerCase()) ||
         resource.description.toLowerCase().includes(debouncedSearchTerm.toLowerCase());
       
-      return matchesLanguage && matchesCategory && matchesSearch;
+      return matchesCategory && matchesSearch;
     });
-  }, [resources, debouncedSearchTerm, selectedCategory, selectedCategoryLabel]);
+  }, [translatedResources, debouncedSearchTerm, selectedCategory, selectedCategoryLabel]);
 
 
   return (
