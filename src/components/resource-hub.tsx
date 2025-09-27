@@ -47,17 +47,15 @@ export default function ResourceHub({ resources, placeholderImages }: { resource
   }, [searchTerm]);
 
   const filteredResources = useMemo(() => {
-    const categoryKey = selectedCategory === 'All' ? 'All' : categories.find(c => c.key === selectedCategory)?.key;
-    
     return allResources.filter(resource => {
-      const matchesCategory = categoryKey === 'All' || resource.category === categoryKey;
+      const matchesCategory = selectedCategory === 'All' || resource.category === selectedCategory;
       const matchesSearch = debouncedSearchTerm.trim() === '' ||
         resource.title.toLowerCase().includes(debouncedSearchTerm.toLowerCase()) ||
         resource.description.toLowerCase().includes(debouncedSearchTerm.toLowerCase());
       
       return matchesCategory && matchesSearch;
     });
-  }, [allResources, debouncedSearchTerm, selectedCategory, categories]);
+  }, [allResources, debouncedSearchTerm, selectedCategory]);
 
 
   return (

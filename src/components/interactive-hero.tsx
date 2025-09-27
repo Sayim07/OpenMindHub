@@ -13,7 +13,6 @@ export default function InteractiveHero() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    // This ensures the component is mounted on the client before doing any client-side-only work
     setIsClient(true);
 
     const handleMouseMove = (event: MouseEvent) => {
@@ -25,10 +24,10 @@ export default function InteractiveHero() {
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
     };
-  }, []); // Empty dependency array fixes the infinite loop
+  }, []);
 
   const parallax = (factor: number) => {
-    if (!isClient) return {}; // Don't calculate transform on the server or before hydration
+    if (!isClient) return {};
     const x = (mousePosition.x - window.innerWidth / 2) * factor;
     const y = (mousePosition.y - window.innerHeight / 2) * factor;
     return {
