@@ -21,7 +21,6 @@ export default async function StudentPage({params: {locale}}: {params: {locale: 
   };
 
   const allResources: EnrichedResource[] = resources
-    .filter(resource => resource.language.toLowerCase() === locale)
     .map(resource => {
       const thumbnail = PlaceHolderImages.find(img => img.id === resource.thumbnailId);
       return {
