@@ -46,6 +46,10 @@ export default function RoleSelectionPage() {
           <Leaf className="absolute bottom-[20%] right-[30%] h-10 w-10 text-accent-foreground/70 transition-transform duration-500 ease-out" style={parallax(-0.02)} />
           <Leaf className="absolute top-[50%] left-[40%] h-7 w-7 text-accent/70 transition-transform duration-500 ease-out" style={parallax(0.03)} />
           <Leaf className="absolute top-[60%] right-[50%] h-9 w-9 text-accent/70 transition-transform duration-500 ease-out" style={parallax(-0.05)} />
+          <Leaf className="absolute top-[30%] left-[55%] h-5 w-5 text-accent-foreground/70 transition-transform duration-500 ease-out" style={parallax(0.04)} />
+          <Leaf className="absolute bottom-[40%] left-[25%] h-8 w-8 text-accent/70 transition-transform duration-500 ease-out" style={parallax(-0.06)} />
+          <Leaf className="absolute top-[75%] right-[15%] h-7 w-7 text-accent-foreground/70 transition-transform duration-500 ease-out" style={parallax(0.02)} />
+           <Leaf className="absolute bottom-[5%] right-[5%] h-10 w-10 text-accent/70 transition-transform duration-500 ease-out" style={parallax(-0.03)} />
         </div>
       </div>
 
