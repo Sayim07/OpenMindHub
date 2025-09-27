@@ -44,21 +44,21 @@ export default function InteractiveHero() {
           style={parallax(0.02)}
         ></div>
          <div
-          className="absolute bottom-[45%] left-[25%] h-32 w-32 bg-secondary/50 rounded-full filter blur-2xl transition-transform duration-500 ease-out"
+          className="absolute bottom-[45%] left-[25%] h-32 w-32 bg-primary/10 rounded-full filter blur-2xl transition-transform duration-500 ease-out"
           style={parallax(0.04)}
         ></div>
          <div
-          className="absolute top-[20%] right-[30%] h-40 w-40 bg-primary/10 rounded-full filter blur-3xl transition-transform duration-500 ease-out"
+          className="absolute top-[20%] right-[30%] h-40 w-40 bg-accent/10 rounded-full filter blur-3xl transition-transform duration-500 ease-out"
           style={parallax(-0.015)}
         ></div>
         
         {/* Leaf effects */}
-        <Leaf className="absolute top-[5%] left-[20%] h-8 w-8 text-accent-foreground transition-transform duration-500 ease-out" style={parallax(0.05)} />
-        <Leaf className="absolute top-[15%] right-[10%] h-12 w-12 text-accent-foreground transition-transform duration-500 ease-out" style={parallax(-0.04)} />
-        <Leaf className="absolute bottom-[10%] left-[5%] h-6 w-6 text-accent-foreground transition-transform duration-500 ease-out" style={parallax(0.06)} />
-        <Leaf className="absolute bottom-[20%] right-[30%] h-10 w-10 text-accent-foreground transition-transform duration-500 ease-out" style={parallax(-0.02)} />
-        <Leaf className="absolute top-[50%] left-[40%] h-7 w-7 text-accent-foreground transition-transform duration-500 ease-out" style={parallax(0.03)} />
-        <Leaf className="absolute top-[60%] right-[50%] h-9 w-9 text-accent-foreground transition-transform duration-500 ease-out" style={parallax(-0.05)} />
+        <Leaf className="absolute top-[5%] left-[20%] h-8 w-8 text-accent/50 transition-transform duration-500 ease-out" style={parallax(0.05)} />
+        <Leaf className="absolute top-[15%] right-[10%] h-12 w-12 text-accent/50 transition-transform duration-500 ease-out" style={parallax(-0.04)} />
+        <Leaf className="absolute bottom-[10%] left-[5%] h-6 w-6 text-accent/50 transition-transform duration-500 ease-out" style={parallax(0.06)} />
+        <Leaf className="absolute bottom-[20%] right-[30%] h-10 w-10 text-accent/50 transition-transform duration-500 ease-out" style={parallax(-0.02)} />
+        <Leaf className="absolute top-[50%] left-[40%] h-7 w-7 text-accent/50 transition-transform duration-500 ease-out" style={parallax(0.03)} />
+        <Leaf className="absolute top-[60%] right-[50%] h-9 w-9 text-accent/50 transition-transform duration-500 ease-out" style={parallax(-0.05)} />
 
       </div>
       <div className="absolute inset-0 -z-10 h-full w-full bg-background">
@@ -66,7 +66,7 @@ export default function InteractiveHero() {
       </div>
 
       <div className="container mx-auto px-4 z-10">
-        <h1 className="text-4xl md:text-6xl font-bold font-headline mb-4 bg-gradient-to-br from-primary to-accent-foreground/80 bg-clip-text text-transparent drop-shadow-sm">
+        <h1 className="text-4xl md:text-6xl font-bold font-headline mb-4 bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text text-transparent drop-shadow-sm">
           {t('title')}
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">

@@ -14,7 +14,7 @@ export default function ResourceCard({ resource }: { resource: EnrichedResource 
   const t = useTranslations('ResourceCard');
   return (
     <Link href={`/resources/${resource.id}`} className="group block">
-      <Card className="h-full flex flex-col transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-2 overflow-hidden">
+      <Card className="h-full flex flex-col transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 overflow-hidden">
         <div className="relative w-full h-48">
           <Image
             src={resource.thumbnailUrl}

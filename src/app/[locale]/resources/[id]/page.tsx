@@ -122,7 +122,7 @@ export default async function ResourcePage({ params }: { params: { id: string, l
                     <ResourceIcon type={enrichedResource.type} />
                   </span>
                   <div className="flex items-center gap-2">
-                    <Badge variant="outline">{enrichedResource.category}</Badge>
+                    <Badge variant="secondary">{enrichedResource.category}</Badge>
                     <Badge variant="outline">{enrichedResource.language}</Badge>
                   </div>
                 </div>
@@ -143,7 +143,7 @@ export default async function ResourcePage({ params }: { params: { id: string, l
                   />
               </div>
 
-              <div className="bg-card p-6 rounded-lg shadow-sm">
+              <div className="bg-card p-6 rounded-lg shadow-sm border">
                 {renderContent()}
               </div>
             </div>

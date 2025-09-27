@@ -9,7 +9,7 @@ interface ResourceIconProps {
 
 export default function ResourceIcon({ type, isCardIcon = false }: ResourceIconProps) {
   const commonClasses = "h-8 w-8 text-primary bg-primary/10 rounded-full p-1.5";
-  const cardIconClasses = "h-10 w-10 text-primary bg-primary/10 rounded-full p-2";
+  const cardIconClasses = "h-10 w-10 text-primary-foreground bg-primary/80 backdrop-blur-sm rounded-full p-2 shadow-lg";
 
   switch (type) {
     case 'Text':
