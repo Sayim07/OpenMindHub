@@ -1,9 +1,8 @@
 
 'use client';
 
-import { Leaf, LayoutDashboard } from 'lucide-react';
+import { Leaf } from 'lucide-react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 
 export default function Header() {
   return (
@@ -14,14 +13,6 @@ export default function Header() {
             <Leaf className="h-6 w-6 text-primary" />
             <span className="font-headline">MindScreen</span>
           </Link>
-          <div className="flex items-center gap-4">
-              <Button variant="ghost" asChild>
-                <Link href="/admin">
-                  <LayoutDashboard className="mr-2" />
-                  Admin Dashboard
-                </Link>
-              </Button>
-          </div>
         </div>
       </div>
     </header>
