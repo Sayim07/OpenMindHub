@@ -32,7 +32,7 @@ export default function RoleSelectionPage() {
 
   return (
     <div className="relative min-h-screen flex flex-col items-center justify-center bg-background p-4 overflow-hidden">
-        <div className="absolute inset-0 -z-10 h-full w-full bg-background">
+        <div className="absolute inset-0 -z-10 h-full w-full bg-background animated-gradient">
            <div className="absolute inset-0 -z-10 opacity-50">
             <div
               className="absolute top-[10%] left-[10%] h-48 w-48 bg-primary/20 rounded-full filter blur-3xl transition-transform duration-500 ease-out"
