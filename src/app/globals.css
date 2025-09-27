@@ -4,31 +4,31 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 210 20% 98%;
     --foreground: 224 71.4% 4.1%;
     --card: 0 0% 100%;
     --card-foreground: 224 71.4% 4.1%;
     --popover: 0 0% 100%;
     --popover-foreground: 224 71.4% 4.1%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 220 13% 91%;
+    --primary: 173 80% 36%;
+    --primary-foreground: 173 100% 98%;
+    --secondary: 210 20% 94%;
     --secondary-foreground: 220 14% 10%;
-    --muted: 220 13% 91%;
+    --muted: 210 20% 94%;
     --muted-foreground: 220 9% 46%;
-    --accent: 38 92% 50%;
+    --accent: 45 93% 47%;
     --accent-foreground: 48 96% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 13% 89%;
-    --input: 220 13% 89%;
-    --ring: 217 91% 60%;
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 173 80% 36%;
     --radius: 0.5rem;
 
-    --chart-1: 217 91% 60%;
+    --chart-1: 173 80% 36%;
     --chart-2: 190 81% 50%;
     --chart-3: 160 81% 40%;
-    --chart-4: 38 92% 50%;
+    --chart-4: 45 93% 47%;
     --chart-5: 25 95% 53%;
   }
  
@@ -39,19 +39,19 @@
     --card-foreground: 210 20% 98%;
     --popover: 220 13% 18%;
     --popover-foreground: 210 20% 98%;
-    --primary: 217 91% 60%;
+    --primary: 173 80% 36%;
     --primary-foreground: 210 20% 98%;
     --secondary: 215 28% 25%;
     --secondary-foreground: 210 20% 98%;
     --muted: 215 28% 25%;
     --muted-foreground: 218 11% 65%;
-    --accent: 38 92% 50%;
+    --accent: 45 93% 47%;
     --accent-foreground: 48 96% 10%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 85.7% 97.3%;
     --border: 215 28% 25%;
     --input: 215 28% 25%;
-    --ring: 217 91% 60%;
+    --ring: 173 80% 36%;
   }
 }
  
@@ -67,7 +67,7 @@
 @layer utilities {
   .animated-gradient {
     animation: gradient-animation 15s ease infinite;
-    background: linear-gradient(-45deg, hsl(var(--background)), hsl(var(--secondary)), hsl(var(--background)), hsl(var(--accent) / 0.2));
+    background: linear-gradient(-45deg, hsl(var(--background)), hsl(var(--secondary)), hsl(var(--background)), hsl(var(--primary) / 0.1));
     background-size: 400% 400%;
   }
 }
