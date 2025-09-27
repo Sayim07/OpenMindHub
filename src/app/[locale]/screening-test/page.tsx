@@ -15,7 +15,7 @@ export default function ScreeningTestPage() {
       <main className="flex-1">
         <div className="container mx-auto py-8 px-4">
             <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-              <Card>
+              <Card className="transition-shadow duration-300 hover:shadow-xl">
                 <CardHeader>
                   <CardTitle>{t('gad7Title')}</CardTitle>
                   <CardDescription>{t('gad7Description')}</CardDescription>
@@ -27,7 +27,7 @@ export default function ScreeningTestPage() {
                   </Button>
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="transition-shadow duration-300 hover:shadow-xl">
                 <CardHeader>
                   <CardTitle>{t('phq9Title')}</CardTitle>
                   <CardDescription>{t('phq9Description')}</CardDescription>
