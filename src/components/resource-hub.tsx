@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
@@ -36,20 +37,24 @@ export default function ResourceHub({ resources }: { resources: EnrichedResource
     };
   }, [searchTerm]);
 
+  // This maps the translated category label back to the original English key for filtering
+  const categoryLabelToKey = useMemo(() => 
+    Object.fromEntries(categories.map(c => [c.label, c.key]))
+  , [categories]);
+
   const filteredResources = useMemo(() => {
     return resources.filter(resource => {
-      // For filtering, we need to compare with original english category name or current locale's category name
-      const categoryInEnglish = categoriesRaw[categories.findIndex(c => c.label === resource.category)];
+      const originalCategoryKey = categoryLabelToKey[resource.category];
       
       const matchesLanguage = resource.language.toLowerCase() === locale;
-      const matchesCategory = selectedCategory === 'All' || categoryInEnglish === selectedCategory;
+      const matchesCategory = selectedCategory === 'All' || originalCategoryKey === selectedCategory;
       const matchesSearch = debouncedSearchTerm.trim() === '' ||
         resource.title.toLowerCase().includes(debouncedSearchTerm.toLowerCase()) ||
         resource.description.toLowerCase().includes(debouncedSearchTerm.toLowerCase());
       
       return matchesLanguage && matchesCategory && matchesSearch;
     });
-  }, [resources, debouncedSearchTerm, selectedCategory, locale, categories]);
+  }, [resources, debouncedSearchTerm, selectedCategory, locale, categoryLabelToKey]);
 
 
   return (

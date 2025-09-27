@@ -12,9 +12,8 @@ import type { EnrichedResource } from '@/lib/types';
 
 export default async function StudentPage({params: {locale}}: {params: {locale: string}}) {
   const t = await getTranslations({locale, namespace: 'ResourceHub'});
-  const categories = ['General', 'Stress', 'Anxiety', 'Sleep'];
 
-  const translatedCategories = {
+  const translatedCategories: {[key: string]: string} = {
     'General': t('categories.General'),
     'Stress': t('categories.Stress'),
     'Anxiety': t('categories.Anxiety'),
@@ -27,7 +26,7 @@ export default async function StudentPage({params: {locale}}: {params: {locale: 
       ...resource,
       // The resource title, desc, content are already in their own language
       // But the category needs to be translated for the UI
-      category: translatedCategories[resource.category] || resource.category,
+      category: translatedCategories[resource.category as keyof typeof translatedCategories] || resource.category,
       thumbnailUrl: thumbnail?.imageUrl || 'https://picsum.photos/seed/placeholder/600/400',
       thumbnailAiHint: thumbnail?.imageHint || 'abstract',
     };
