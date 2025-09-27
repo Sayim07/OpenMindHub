@@ -28,6 +28,30 @@
         "viewAnalyticsDescription": "বেনামী ব্যবহারের প্রবণতা এবং প্ল্যাটফর্ম পরিসংখ্যান দেখুন।",
         "manageButton": "পরিচালনা করুন"
     },
+    "AdminAnalyticsPage": {
+        "title": "Platform Analytics",
+        "totalUsers": "Total Users",
+        "totalUsersDescription": "+19% from last month",
+        "dailyActiveUsers": "Daily Active Users",
+        "dailyActiveUsersDescription": "+180.1% from last month",
+        "resourceEngagement": "Resource Engagement",
+        "resourceEngagementDescription": "+201 since last hour",
+        "userSignupsTitle": "User Sign-ups (Last 6 Months)",
+        "userSignupsDescription": "A chart showing the number of new users per month."
+    },
+    "AdminForumPage": {
+        "title": "Forum Moderation",
+        "description": "Review, approve, or delete posts from the student support forum.",
+        "author": "Author",
+        "postExcerpt": "Post Excerpt",
+        "timestamp": "Timestamp",
+        "status": "Status",
+        "actions": "Actions",
+        "approved": "Approved",
+        "pendingReview": "Pending Review",
+        "approve": "Approve",
+        "delete": "Delete"
+    },
     "RoleSelectionPage": {
         "title": "Welcome to MindScreen",
         "subtitle": "Please select your role to continue.",
