@@ -2,14 +2,15 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import type { EnrichedResource } from '@/lib/types';
+import type { Resource, EnrichedResource } from '@/lib/types';
+import type { ImagePlaceholder } from '@/lib/placeholder-images';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import ResourceCard from './resource-card';
 import { Search, BrainCircuit, ShieldAlert, BedDouble, Globe } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-export default function ResourceHub({ resources }: { resources: EnrichedResource[] }) {
+export default function ResourceHub({ resources, placeholderImages }: { resources: Resource[], placeholderImages: ImagePlaceholder[] }) {
   const t = useTranslations('ResourceHub');
 
   const categories = useMemo(() => ([
@@ -19,6 +20,17 @@ export default function ResourceHub({ resources }: { resources: EnrichedResource
     { key: 'Anxiety', label: t('categories.Anxiety'), icon: <ShieldAlert className="w-4 h-4 mr-2" /> },
     { key: 'Sleep', label: t('categories.Sleep'), icon: <BedDouble className="w-4 h-4 mr-2" /> },
   ]), [t]);
+  
+  const allResources: EnrichedResource[] = useMemo(() =>
+    resources.map(resource => {
+      const thumbnail = placeholderImages.find(img => img.id === resource.thumbnailId);
+      return {
+        ...resource,
+        thumbnailUrl: thumbnail?.imageUrl || 'https://picsum.photos/seed/placeholder/600/400',
+        thumbnailAiHint: thumbnail?.imageHint || 'abstract',
+      };
+    })
+  , [resources, placeholderImages]);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('');
@@ -34,28 +46,18 @@ export default function ResourceHub({ resources }: { resources: EnrichedResource
     };
   }, [searchTerm]);
 
-  const selectedCategoryLabel = useMemo(() => {
-    const category = categories.find(c => c.key === selectedCategory);
-    return category ? category.label : t('categories.All');
-  }, [selectedCategory, categories, t]);
-
-  const translatedResources = useMemo(() => {
-    return resources.map(resource => ({
-      ...resource,
-      category: t(`categories.${resource.category as 'General' | 'Stress' | 'Anxiety' | 'Sleep'}` as any)
-    }));
-  }, [resources, t]);
-
   const filteredResources = useMemo(() => {
-    return translatedResources.filter(resource => {
-      const matchesCategory = selectedCategory === 'All' || resource.category === selectedCategoryLabel;
+    const categoryKey = selectedCategory === 'All' ? 'All' : categories.find(c => c.key === selectedCategory)?.key;
+    
+    return allResources.filter(resource => {
+      const matchesCategory = categoryKey === 'All' || resource.category === categoryKey;
       const matchesSearch = debouncedSearchTerm.trim() === '' ||
         resource.title.toLowerCase().includes(debouncedSearchTerm.toLowerCase()) ||
         resource.description.toLowerCase().includes(debouncedSearchTerm.toLowerCase());
       
       return matchesCategory && matchesSearch;
     });
-  }, [translatedResources, debouncedSearchTerm, selectedCategory, selectedCategoryLabel]);
+  }, [allResources, debouncedSearchTerm, selectedCategory, categories]);
 
 
   return (
