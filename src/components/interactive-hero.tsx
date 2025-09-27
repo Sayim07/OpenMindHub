@@ -58,13 +58,15 @@ export default function InteractiveHero() {
       </div>
       
       {/* Leaf effects - Placed on a higher z-index */}
-      <div className="absolute inset-0 z-10">
-        <Leaf className="absolute top-[5%] left-[20%] h-8 w-8 text-accent/50 transition-transform duration-500 ease-out" style={parallax(0.05)} />
-        <Leaf className="absolute top-[15%] right-[10%] h-12 w-12 text-accent/50 transition-transform duration-500 ease-out" style={parallax(-0.04)} />
-        <Leaf className="absolute bottom-[10%] left-[5%] h-6 w-6 text-accent/50 transition-transform duration-500 ease-out" style={parallax(0.06)} />
-        <Leaf className="absolute bottom-[20%] right-[30%] h-10 w-10 text-accent/50 transition-transform duration-500 ease-out" style={parallax(-0.02)} />
-        <Leaf className="absolute top-[50%] left-[40%] h-7 w-7 text-accent/50 transition-transform duration-500 ease-out" style={parallax(0.03)} />
-        <Leaf className="absolute top-[60%] right-[50%] h-9 w-9 text-accent/50 transition-transform duration-500 ease-out" style={parallax(-0.05)} />
+      <div className="absolute inset-0 z-10 pointer-events-none">
+        <Leaf className="absolute top-[5%] -left-10 h-8 w-8 text-accent/50 animate-float-left-to-right" style={{animationDuration: '25s'}} />
+        <Leaf className="absolute top-[15%] -right-10 h-12 w-12 text-accent/50 animate-float-right-to-left" style={{animationDuration: '30s', animationDelay: '5s'}} />
+        <Leaf className="absolute bottom-[10%] -left-10 h-6 w-6 text-accent/50 animate-float-left-to-right" style={{animationDuration: '28s', animationDelay: '2s'}} />
+        <Leaf className="absolute bottom-[20%] -right-10 h-10 w-10 text-accent/50 animate-float-right-to-left" style={{animationDuration: '22s', animationDelay: '8s'}} />
+        <Leaf className="absolute top-[50%] -left-10 h-7 w-7 text-accent/50 animate-float-left-to-right" style={{animationDuration: '35s', animationDelay: '1s'}} />
+        <Leaf className="absolute top-[60%] -right-10 h-9 w-9 text-accent/50 animate-float-right-to-left" style={{animationDuration: '20s'}} />
+        <Leaf className="absolute top-[30%] -left-10 h-9 w-9 text-accent/50 animate-float-left-to-right" style={{animationDuration: '18s', animationDelay: '3s'}} />
+        <Leaf className="absolute bottom-[40%] -right-10 h-8 w-8 text-accent/50 animate-float-right-to-left" style={{animationDuration: '26s', animationDelay: '7s'}} />
       </div>
 
       <div className="container mx-auto px-4 z-20">

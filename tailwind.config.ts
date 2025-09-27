@@ -89,12 +89,22 @@ export default {
           '0%': { backgroundPosition: '0% 50%' },
           '50%': { backgroundPosition: '100% 50%' },
           '100%': { backgroundPosition: '0% 50%' },
+        },
+        'float-left-to-right': {
+          '0%': { transform: 'translateX(0) rotate(0deg)', opacity: '1' },
+          '100%': { transform: 'translateX(calc(100vw + 100%)) rotate(180deg)', opacity: '0' },
+        },
+        'float-right-to-left': {
+          '0%': { transform: 'translateX(0) rotate(0deg)', opacity: '1' },
+          '100%': { transform: 'translateX(calc(-100vw - 100%)) rotate(-180deg)', opacity: '0' },
         }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'gradient-animation': 'gradient-animation 15s ease infinite',
+        'float-left-to-right': 'float-left-to-right linear infinite',
+        'float-right-to-left': 'float-right-to-left linear infinite',
       },
     },
   },
